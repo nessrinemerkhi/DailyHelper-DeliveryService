@@ -34,11 +34,7 @@
       --radius-md: 14px;
       --radius-sm: 10px;
     }
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background-color: var(--bg-olive-deep);
       color: var(--text-main);
@@ -49,9 +45,7 @@
       position: relative;
     }
     .marble-bg {
-      position: fixed;
-      inset: -15%;
-      z-index: -2;
+      position: fixed; inset: -15%; z-index: -2;
       background:
         radial-gradient(ellipse at 20% 25%, rgba(197, 155, 82, 0.12) 0%, transparent 48%),
         radial-gradient(ellipse at 80% 70%, rgba(200, 90, 50, 0.11) 0%, transparent 52%),
@@ -61,818 +55,138 @@
       pointer-events: none;
     }
     .marble-veins {
-      position: fixed;
-      inset: -10%;
-      z-index: -2;
-      opacity: 0.24;
-      background-image:
-        repeating-linear-gradient(
-          118deg,
-          transparent 0px,
-          transparent 90px,
-          rgba(197, 155, 82, 0.18) 92px,
-          transparent 95px,
-          transparent 210px,
-          rgba(200, 90, 50, 0.14) 212px,
-          transparent 215px
-        );
+      position: fixed; inset: -10%; z-index: -2; opacity: 0.24;
+      background-image: repeating-linear-gradient(118deg, transparent 0px, transparent 90px, rgba(197, 155, 82, 0.18) 92px, transparent 95px, transparent 210px, rgba(200, 90, 50, 0.14) 212px, transparent 215px);
       filter: blur(1.2px);
       animation: veinFlow 28s linear infinite alternate;
       pointer-events: none;
     }
-    @keyframes marbleDrift {
-      0% { transform: translate3d(-2%, -2%, 0) scale(1.02); }
-      100% { transform: translate3d(2%, 2%, 0) scale(1.07); }
-    }
-    @keyframes veinFlow {
-      0% { transform: translate3d(0, 0, 0) rotate(0deg); }
-      100% { transform: translate3d(-2.5%, 1.5%, 0) rotate(1.5deg); }
-    }
-    .particles-layer {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
-    }
-    .particle {
-      position: absolute;
-      bottom: -16px;
-      border-radius: 50%;
-      opacity: 0;
-      animation: floatSpark linear infinite;
-    }
+    @keyframes marbleDrift { 0% { transform: translate3d(-2%, -2%, 0) scale(1.02); } 100% { transform: translate3d(2%, 2%, 0) scale(1.07); } }
+    @keyframes veinFlow { 0% { transform: translate3d(0, 0, 0) rotate(0deg); } 100% { transform: translate3d(-2.5%, 1.5%, 0) rotate(1.5deg); } }
+    .particles-layer { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .particle { position: absolute; bottom: -16px; border-radius: 50%; opacity: 0; animation: floatSpark linear infinite; }
     @keyframes floatSpark {
       0% { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
-      15% { opacity: 0.75; }
-      85% { opacity: 0.55; }
+      15% { opacity: 0.75; } 85% { opacity: 0.55; }
       100% { transform: translateY(-108vh) translateX(26px) scale(1.15); opacity: 0; }
     }
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(22, 28, 17, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 8px 16px;
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(22, 28, 17, 0.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle); padding: 8px 16px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
-    .topbar-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .brand-stack {
-      display: inline-flex;
-      flex-direction: row;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-    }
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid var(--gold-wood);
-      background: #12160e;
-      box-shadow: 0 0 12px rgba(197, 155, 82, 0.25);
-      flex-shrink: 0;
-    }
-    .brand-text-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1px;
-    }
-    .brand-name {
-      font-family: 'Cinzel', serif;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.08em;
-      color: var(--gold-wood);
-      line-height: 1.05;
-      text-transform: uppercase;
-    }
-    .brand-sub {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--gold-soft);
-      letter-spacing: 0.05em;
-      line-height: 1.1;
-      text-transform: uppercase;
-    }
-    .btn {
-      border: none;
-      border-radius: 999px;
-      padding: 9px 16px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
+    .topbar-inner { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand-stack { display: inline-flex; flex-direction: row; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-logo { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold-wood); background: #12160e; flex-shrink: 0; }
+    .brand-text-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+    .brand-name { font-family: 'Cinzel', serif; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.08em; color: var(--gold-wood); line-height: 1.05; text-transform: uppercase; }
+    .brand-sub { font-size: 0.68rem; font-weight: 700; color: var(--gold-soft); letter-spacing: 0.05em; line-height: 1.1; text-transform: uppercase; }
+    .btn { border: none; border-radius: 999px; padding: 9px 16px; font-family: inherit; font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease; }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-ghost {
-      background: rgba(45, 55, 36, 0.85);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-    }
-    .btn-copper {
-      background: var(--copper-vivid);
-      color: #fff;
-      box-shadow: 0 6px 18px rgba(200, 90, 50, 0.35);
-    }
+    .btn-ghost { background: rgba(45, 55, 36, 0.85); color: var(--text-main); border: 1px solid var(--border-subtle); }
+    .btn-copper { background: var(--copper-vivid); color: #fff; box-shadow: 0 6px 18px rgba(200, 90, 50, 0.35); }
     .btn-copper:hover:not(:disabled) { background: var(--copper-bright); }
-    .btn-gold-outline {
-      background: rgba(24, 31, 19, 0.7);
-      color: var(--gold-soft);
-      border: 1px solid var(--gold-wood);
-    }
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
-    }
-    .hero-section {
-      text-align: center;
-      padding: 12px 8px 20px;
-    }
-    .hero-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.9rem, 5vw, 2.95rem);
-      font-weight: 700;
-      color: var(--gold-soft);
-      letter-spacing: 0.04em;
-      line-height: 1.15;
-      text-transform: uppercase;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
-    }
-    .hero-subtitle {
-      margin-top: 8px;
-      font-size: 0.96rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
+    .btn-gold-outline { background: rgba(24, 31, 19, 0.7); color: var(--gold-soft); border: 1px solid var(--gold-wood); }
+    .container { max-width: 1040px; margin: 0 auto; padding: 20px 16px 48px; }
+    .hero-section { text-align: center; padding: 12px 8px 20px; }
+    .hero-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.9rem, 5vw, 2.95rem); font-weight: 700; color: var(--gold-soft); letter-spacing: 0.04em; line-height: 1.15; text-transform: uppercase; }
+    .hero-subtitle { margin-top: 8px; font-size: 0.96rem; color: var(--text-muted); font-weight: 500; }
     .pub-section { margin-bottom: 22px; }
-    .pub-card {
-      background: linear-gradient(125deg, rgba(200, 90, 50, 0.3), rgba(45, 55, 36, 0.9));
-      border: 1.5px solid rgba(223, 109, 67, 0.65);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: var(--shadow-card);
-      flex-wrap: wrap;
-    }
-    .pub-tag {
-      display: inline-block;
-      background: var(--copper-vivid);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    .pub-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-main);
-      text-transform: uppercase;
-    }
-    .pub-desc {
-      font-size: 0.87rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .pub-img {
-      width: 92px;
-      height: 92px;
-      border-radius: var(--radius-md);
-      object-fit: cover;
-      border: 1px solid var(--gold-wood);
-      background: #12160e;
-      flex-shrink: 0;
-    }
-    /* 4 big hub cards */
-    .hub-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-    .hub-card {
-      background: linear-gradient(145deg, rgba(45, 55, 36, 0.95), rgba(24, 31, 19, 0.96));
-      border: 1.5px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 18px 12px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-main);
-    }
-    .hub-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold-wood);
-    }
-    .hub-card.active {
-      border-color: var(--copper-bright);
-      box-shadow: 0 12px 28px rgba(200, 90, 50, 0.35);
-      background: linear-gradient(145deg, rgba(200, 90, 50, 0.28), rgba(35, 43, 28, 0.96));
-    }
-    .hub-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.45rem;
-      background: rgba(197, 155, 82, 0.16);
-      border: 1px solid var(--gold-wood);
-    }
-    .hub-title {
-      font-family: 'Cinzel', serif;
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--gold-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .hub-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-    /* Floating right social dock */
-    .floating-socials {
-      position: fixed;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 120;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .social-float-btn {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.85rem;
-      color: #fff;
-      border: 1.5px solid var(--gold-soft);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
-      transition: transform 0.16s ease;
-    }
+    .pub-card { background: linear-gradient(125deg, rgba(200, 90, 50, 0.3), rgba(45, 55, 36, 0.9)); border: 1.5px solid rgba(223, 109, 67, 0.65); border-radius: var(--radius-lg); padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; box-shadow: var(--shadow-card); flex-wrap: wrap; }
+    .pub-tag { display: inline-block; background: var(--copper-vivid); color: #fff; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px; }
+    .pub-title { font-size: 1.05rem; font-weight: 700; color: var(--text-main); text-transform: uppercase; }
+    .pub-desc { font-size: 0.87rem; color: var(--text-muted); margin-top: 2px; }
+    .pub-img { width: 92px; height: 92px; border-radius: var(--radius-md); object-fit: cover; border: 1px solid var(--gold-wood); background: #12160e; flex-shrink: 0; }
+    .hub-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .hub-card { background: linear-gradient(145deg, rgba(45, 55, 36, 0.95), rgba(24, 31, 19, 0.96)); border: 1.5px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 18px 12px; text-align: center; cursor: pointer; box-shadow: var(--shadow-card); transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text-main); }
+    .hub-card:hover { transform: translateY(-3px); border-color: var(--gold-wood); }
+    .hub-card.active { border-color: var(--copper-bright); box-shadow: 0 12px 28px rgba(200, 90, 50, 0.35); background: linear-gradient(145deg, rgba(200, 90, 50, 0.28), rgba(35, 43, 28, 0.96)); }
+    .hub-icon { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.45rem; background: rgba(197, 155, 82, 0.16); border: 1px solid var(--gold-wood); }
+    .hub-title { font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 800; color: var(--gold-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hub-sub { font-size: 0.76rem; color: var(--text-muted); }
+    .floating-socials { position: fixed; right: 12px; top: 50%; transform: translateY(-50%); z-index: 120; display: flex; flex-direction: column; gap: 10px; }
+    .social-float-btn { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 800; font-size: 0.85rem; color: #fff; border: 1.5px solid var(--gold-soft); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); transition: transform 0.16s ease; }
     .social-float-btn:hover { transform: scale(1.08); }
     .social-fb { background: #1877f2; }
     .social-ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
     .social-sc { background: #fffc00; color: #111; }
-    .bill-banner {
-      background: linear-gradient(125deg, rgba(197, 155, 82, 0.16), rgba(45, 55, 36, 0.92));
-      border: 1px solid var(--gold-wood);
-      border-radius: var(--radius-lg);
-      padding: 15px 18px;
-      margin-bottom: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow-card);
-    }
-    .bill-banner-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1rem;
-      color: var(--gold-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .bill-banner-desc {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .bill-note-box {
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      background: rgba(197, 155, 82, 0.12);
-      border: 1px solid rgba(197, 155, 82, 0.35);
-      font-size: 0.85rem;
-      color: var(--gold-soft);
-    }
-    .zone-selector-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    .zone-label {
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold-soft);
-      font-weight: 700;
-    }
-    .zone-tabs {
-      display: inline-flex;
-      gap: 8px;
-      background: rgba(20, 26, 15, 0.9);
-      padding: 7px;
-      border-radius: 999px;
-      border: 1.5px solid var(--gold-wood);
-      box-shadow: var(--shadow-card);
-    }
-    .zone-btn {
-      padding: 11px 24px;
-      border-radius: 999px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .zone-btn.active {
-      background: var(--copper-vivid);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(200, 90, 50, 0.45);
-    }
-    .subcat-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .category-group {
-      margin-bottom: 26px;
-    }
-    .section-heading {
-      font-family: 'Cinzel', serif;
-      font-size: 1.18rem;
-      color: var(--gold-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .menu-header-bar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .menu-resto-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1.32rem;
-      color: var(--gold-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .menu-cat-pills {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-    .menu-pill-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(24, 31, 19, 0.82);
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .menu-pill-btn.active {
-      background: var(--copper-vivid);
-      color: #fff;
-      border-color: var(--copper-bright);
-      box-shadow: 0 4px 12px rgba(200, 90, 50, 0.35);
-    }
-    .menu-category-block {
-      margin-bottom: 26px;
-    }
-    .menu-category-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1.12rem;
-      color: var(--wood-resto);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding-bottom: 7px;
-      margin-bottom: 13px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .restaurants-grid, .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 15px;
-    }
-    .resto-card, .menu-card {
-      background: var(--surface-olive);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      box-shadow: var(--shadow-card);
-    }
-    .resto-card {
-      cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.2s ease;
-    }
-    .resto-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold-wood);
-    }
-    .resto-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .resto-header-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-    .resto-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid var(--gold-wood);
-      background: #12160e;
-      flex-shrink: 0;
-    }
-    .resto-logo-placeholder {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 1px dashed rgba(197, 155, 82, 0.5);
-      background: rgba(18, 22, 14, 0.75);
-      color: var(--gold-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Cinzel', serif;
-      font-weight: 700;
-      font-size: 0.95rem;
-      flex-shrink: 0;
-    }
-    .resto-name {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--wood-resto);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-      text-transform: uppercase;
-    }
-    .badge-open {
-      background: rgba(82, 148, 99, 0.24);
-      color: #8ee0a3;
-      border: 1px solid rgba(82, 148, 99, 0.55);
-    }
-    .badge-closed {
-      background: rgba(184, 67, 53, 0.24);
-      color: #f39b90;
-      border: 1px solid rgba(184, 67, 53, 0.55);
-    }
-    .resto-meta, .menu-desc {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-    .menu-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .menu-img {
-      width: 100%;
-      height: 165px;
-      object-fit: cover;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: #12160e;
-      margin-bottom: 10px;
-      display: block;
-    }
-    .menu-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--text-main);
-      text-transform: uppercase;
-    }
-    .menu-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      flex-wrap: wrap;
-    }
-    .menu-price {
-      font-weight: 700;
-      color: var(--gold-soft);
-      font-size: 0.98rem;
-    }
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .qty-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--gold-wood);
-      background: var(--bg-olive-deep);
-      color: var(--gold-soft);
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .qty-input {
-      width: 48px;
-      height: 30px;
-      text-align: center;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-olive-deep);
-      color: var(--text-main);
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-    .panel {
-      background: var(--surface-olive);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 24px;
-    }
-    .cart-summary-bar {
-      background: rgba(24, 31, 19, 0.95);
-      border: 1.5px solid var(--copper-bright);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      margin-top: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      position: sticky;
-      bottom: 12px;
-      z-index: 90;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-    }
-    .cart-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.9rem;
-    }
-    .surcharge-line {
-      margin-top: 6px;
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.86rem;
-      color: var(--gold-soft);
-    }
-    .info-i-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 1px solid var(--gold-soft);
-      background: rgba(197, 155, 82, 0.2);
-      color: var(--gold-soft);
-      font-size: 0.75rem;
-      font-weight: 800;
-      cursor: pointer;
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-    .info-note-box {
-      margin-top: 8px;
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      background: rgba(20, 26, 15, 0.9);
-      border: 1px dashed var(--gold-wood);
-      font-size: 0.82rem;
-      color: var(--gold-soft);
-      display: none;
-    }
+    .bill-banner { background: linear-gradient(125deg, rgba(197, 155, 82, 0.16), rgba(45, 55, 36, 0.92)); border: 1px solid var(--gold-wood); border-radius: var(--radius-lg); padding: 15px 18px; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; box-shadow: var(--shadow-card); }
+    .bill-banner-title { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--gold-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+    .bill-banner-desc { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+    .bill-note-box { margin-top: 12px; padding: 11px 14px; border-radius: var(--radius-sm); background: rgba(197, 155, 82, 0.12); border: 1px solid rgba(197, 155, 82, 0.35); font-size: 0.85rem; color: var(--gold-soft); }
+    .zone-selector-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .zone-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-soft); font-weight: 700; }
+    .zone-tabs { display: inline-flex; gap: 8px; background: rgba(20, 26, 15, 0.9); padding: 7px; border-radius: 999px; border: 1.5px solid var(--gold-wood); box-shadow: var(--shadow-card); }
+    .zone-btn { padding: 11px 24px; border-radius: 999px; border: none; background: transparent; color: var(--text-muted); font-weight: 700; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; transition: all 0.2s ease; }
+    .zone-btn.active { background: var(--copper-vivid); color: #ffffff; box-shadow: 0 4px 14px rgba(200, 90, 50, 0.45); }
+    .subcat-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .category-group { margin-bottom: 26px; }
+    .section-heading { font-family: 'Cinzel', serif; font-size: 1.18rem; color: var(--gold-soft); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .menu-header-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .menu-resto-title { font-family: 'Cinzel', serif; font-size: 1.32rem; color: var(--gold-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+    .menu-cat-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .menu-pill-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border-subtle); background: rgba(24, 31, 19, 0.82); color: var(--text-muted); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; transition: all 0.16s ease; }
+    .menu-pill-btn.active { background: var(--copper-vivid); color: #fff; border-color: var(--copper-bright); box-shadow: 0 4px 12px rgba(200, 90, 50, 0.35); }
+    .menu-category-block { margin-bottom: 26px; }
+    .menu-category-title { font-family: 'Cinzel', serif; font-size: 1.12rem; color: var(--wood-resto); text-transform: uppercase; letter-spacing: 0.05em; padding-bottom: 7px; margin-bottom: 13px; border-bottom: 1px solid var(--border-subtle); }
+    .restaurants-grid, .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 15px; }
+    .resto-card, .menu-card { background: var(--surface-olive); backdrop-filter: blur(8px); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-card); }
+    .resto-card { cursor: pointer; transition: transform 0.16s ease, border-color 0.2s ease; }
+    .resto-card:hover { transform: translateY(-3px); border-color: var(--gold-wood); }
+    .resto-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .resto-header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .resto-logo { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold-wood); background: #12160e; flex-shrink: 0; }
+    .resto-logo-placeholder { width: 48px; height: 48px; border-radius: 50%; border: 1px dashed rgba(197, 155, 82, 0.5); background: rgba(18, 22, 14, 0.75); color: var(--gold-soft); display: flex; align-items: center; justify-content: center; font-family: 'Cinzel', serif; font-weight: 700; font-size: 0.95rem; flex-shrink: 0; }
+    .resto-name { font-size: 1.08rem; font-weight: 700; color: var(--wood-resto); text-transform: uppercase; letter-spacing: 0.03em; }
+    .badge { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; text-transform: uppercase; }
+    .badge-open { background: rgba(82, 148, 99, 0.24); color: #8ee0a3; border: 1px solid rgba(82, 148, 99, 0.55); }
+    .badge-closed { background: rgba(184, 67, 53, 0.24); color: #f39b90; border: 1px solid rgba(184, 67, 53, 0.55); }
+    .resto-meta, .menu-desc { font-size: 0.85rem; color: var(--text-muted); }
+    .menu-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .menu-img { width: 100%; height: 165px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: #12160e; margin-bottom: 10px; display: block; }
+    .menu-title { font-size: 1.02rem; font-weight: 700; color: var(--text-main); text-transform: uppercase; }
+    .menu-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08); flex-wrap: wrap; }
+    .menu-price { font-weight: 700; color: var(--gold-soft); font-size: 0.98rem; }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--gold-wood); background: var(--bg-olive-deep); color: var(--gold-soft); font-weight: 700; cursor: pointer; }
+    .qty-input { width: 48px; height: 30px; text-align: center; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-olive-deep); color: var(--text-main); font-weight: 700; font-size: 0.88rem; }
+    .panel { background: var(--surface-olive); backdrop-filter: blur(8px); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-card); margin-bottom: 24px; }
+    .cart-summary-bar { background: rgba(24, 31, 19, 0.95); border: 1.5px solid var(--copper-bright); border-radius: var(--radius-md); padding: 14px 16px; margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; position: sticky; bottom: 12px; z-index: 90; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55); }
+    .cart-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.9rem; }
+    .surcharge-line { margin-top: 6px; display: none; justify-content: space-between; align-items: center; font-size: 0.86rem; color: var(--gold-soft); }
+    .info-i-btn { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--gold-soft); background: rgba(197, 155, 82, 0.2); color: var(--gold-soft); font-size: 0.75rem; font-weight: 800; cursor: pointer; margin-left: 6px; vertical-align: middle; }
+    .info-note-box { margin-top: 8px; padding: 9px 12px; border-radius: var(--radius-sm); background: rgba(20, 26, 15, 0.9); border: 1px dashed var(--gold-wood); font-size: 0.82rem; color: var(--gold-soft); display: none; }
     .info-note-box.show { display: block; }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-    .input-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .input-group label {
-      font-size: 0.82rem;
-      color: var(--gold-soft);
-      font-weight: 600;
-    }
-    .input, select, textarea {
-      background: rgba(20, 26, 15, 0.9);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.9rem;
-      width: 100%;
-    }
-    .input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--copper-bright);
-    }
-    .gps-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-    .gps-status {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-    .highlights-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 26px;
-    }
-    .highlight-card {
-      background: var(--surface-olive);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px 8px;
-      text-align: center;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.16s ease, border-color 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-    }
-    .highlight-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold-wood);
-    }
-    .highlight-icon {
-      width: 32px;
-      height: 32px;
-      margin: 0 auto 7px;
-      border-radius: 50%;
-      background: rgba(200, 90, 50, 0.18);
-      border: 1px solid rgba(227, 197, 139, 0.45);
-      color: var(--gold-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-    }
-    .highlight-title {
-      font-family: 'Cinzel', serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--gold-soft);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-      line-height: 1.25;
-    }
-    .highlight-desc {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      line-height: 1.35;
-    }
-    .site-footer {
-      text-align: center;
-      margin-top: 24px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .feedback-msg {
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      display: none;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+    .input-group { display: flex; flex-direction: column; gap: 5px; }
+    .input-group label { font-size: 0.82rem; color: var(--gold-soft); font-weight: 600; }
+    .input, select, textarea { background: rgba(20, 26, 15, 0.9); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 10px 12px; color: var(--text-main); font-family: inherit; font-size: 0.9rem; width: 100%; }
+    .input:focus, select:focus, textarea:focus { outline: none; border-color: var(--copper-bright); }
+    .gps-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .gps-status { font-size: 0.82rem; color: var(--text-muted); }
+    .highlights-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 26px; }
+    .highlight-card { background: var(--surface-olive); backdrop-filter: blur(8px); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 12px 8px; text-align: center; box-shadow: var(--shadow-card); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+    .highlight-icon { width: 32px; height: 32px; margin: 0 auto 7px; border-radius: 50%; background: rgba(200, 90, 50, 0.18); border: 1px solid rgba(227, 197, 139, 0.45); color: var(--gold-soft); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+    .highlight-title { font-family: 'Cinzel', serif; font-size: 0.72rem; font-weight: 700; color: var(--gold-soft); margin-bottom: 4px; text-transform: uppercase; line-height: 1.25; }
+    .highlight-desc { font-size: 0.68rem; color: var(--text-muted); line-height: 1.35; }
+    .site-footer { text-align: center; margin-top: 24px; font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .feedback-msg { margin-top: 12px; padding: 11px 14px; border-radius: var(--radius-sm); font-size: 0.88rem; display: none; }
     .feedback-msg.show { display: block; }
-    .feedback-ok {
-      background: rgba(82, 148, 99, 0.22);
-      border: 1px solid var(--ok-green);
-      color: #b7f0c5;
-    }
-    .feedback-err {
-      background: rgba(200, 90, 50, 0.24);
-      border: 1px solid var(--copper-bright);
-      color: #ffd0be;
-    }
-    .empty-state {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      padding: 12px 0;
-    }
+    .feedback-ok { background: rgba(82, 148, 99, 0.22); border: 1px solid var(--ok-green); color: #b7f0c5; }
+    .feedback-err { background: rgba(200, 90, 50, 0.24); border: 1px solid var(--copper-bright); color: #ffd0be; }
+    .empty-state { color: var(--text-muted); font-size: 0.9rem; padding: 12px 0; }
     .hidden { display: none !important; }
-    @media (max-width: 820px) {
-      .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
+    @media (max-width: 820px) { .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 600px) {
-      .zone-btn {
-        padding: 10px 18px;
-        font-size: 0.9rem;
-      }
-      .floating-socials {
-        right: 6px;
-        gap: 7px;
-      }
-      .social-float-btn {
-        width: 38px;
-        height: 38px;
-        font-size: 0.75rem;
-      }
-      .highlights-grid {
-        gap: 7px;
-      }
-      .highlight-card {
-        padding: 10px 6px;
-        border-radius: 12px;
-      }
-      .highlight-title {
-        font-size: 0.64rem;
-      }
-      .highlight-desc {
-        font-size: 0.6rem;
-        line-height: 1.3;
-      }
+      .zone-btn { padding: 10px 18px; font-size: 0.9rem; }
+      .floating-socials { right: 6px; gap: 7px; }
+      .social-float-btn { width: 38px; height: 38px; font-size: 0.75rem; }
+      .highlights-grid { gap: 7px; }
+      .highlight-card { padding: 10px 6px; border-radius: 12px; }
+      .highlight-title { font-size: 0.64rem; }
+      .highlight-desc { font-size: 0.6rem; line-height: 1.3; }
     }
   </style>
 </head>
@@ -880,14 +194,11 @@
   <div class="marble-bg" aria-hidden="true"></div>
   <div class="marble-veins" aria-hidden="true"></div>
   <div class="particles-layer" id="particlesLayer" aria-hidden="true"></div>
-
-  <!-- Fixed vertical social dock on the right -->
   <nav class="floating-socials" aria-label="Réseaux sociaux THE GOAT">
     <a class="social-float-btn social-fb" href="https://www.facebook.com/share/1dmTWmXRJL/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook">f</a>
     <a class="social-float-btn social-ig" href="https://www.instagram.com/thegoat_djerba?cnvx=MXNmdzR5ZWY1enJ1MQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">IG</a>
     <a class="social-float-btn social-sc" href="https://snapchat.com/t/ZanSXcp8" target="_blank" rel="noopener noreferrer" title="Snapchat" aria-label="Snapchat">👻</a>
   </nav>
-
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-stack" id="brandHomeBtn">
@@ -899,7 +210,7 @@
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" class="btn btn-gold-outline" id="openMultiCartBtn">PANIER MULTI (0)</button>
-        <button type="button" class="btn btn-ghost" id="openBroadcastBtn">WHATSAPP / SHEET</button>
+        <button type="button" class="btn btn-ghost hidden" id="openBroadcastBtn">WHATSAPP / SHEET</button>
       </div>
     </div>
   </header>
@@ -909,8 +220,6 @@
       <p class="hero-subtitle">Vos établissements préférés livrés rapidement à Djerba</p>
     </section>
     <section class="pub-section" id="pubSection" aria-label="Offres et publicités"></section>
-
-    <!-- 4 large hub tiles -->
     <section class="hub-grid" id="hubGrid" aria-label="Catégories principales">
       <button type="button" class="hub-card active" data-hub="food">
         <div class="hub-icon">🍽️</div>
@@ -933,25 +242,18 @@
         <div class="hub-sub">Paiement de factures</div>
       </button>
     </section>
-
     <section class="bill-banner" id="billBanner" aria-label="Service de paiement de factures">
       <div>
         <div class="bill-banner-title">PAIEMENT DE FACTURES À DOMICILE</div>
         <div class="bill-banner-desc">Service de règlement de factures, fiable, transparent et sécurisé : nous récupérons le montant en espèces et vous remettons un reçu, réglons votre facture, avec photo et confirmation claire après tout paiement.</div>
       </div>
-      <button type="button" class="btn btn-copper" id="billBannerBtn">
-        PAYER UNE FACTURE
-      </button>
+      <button type="button" class="btn btn-copper" id="billBannerBtn">PAYER UNE FACTURE</button>
     </section>
     <div class="zone-selector-wrap" id="zoneSelectorWrap">
       <div class="zone-label">Choisissez votre zone</div>
       <div class="zone-tabs" role="tablist" aria-label="Zones de livraison">
-        <button class="zone-btn active" data-zone="Ajim" id="zoneAjim" type="button">
-          AJIM
-        </button>
-        <button class="zone-btn" data-zone="Houmt Souk" id="zoneHoumtSouk" type="button">
-          HOUMT SOUK
-        </button>
+        <button class="zone-btn active" data-zone="Ajim" id="zoneAjim" type="button">AJIM</button>
+        <button class="zone-btn" data-zone="Houmt Souk" id="zoneHoumtSouk" type="button">HOUMT SOUK</button>
       </div>
     </div>
     <div id="orderFlow">
@@ -960,8 +262,6 @@
           <div class="subcat-pills" id="hubSubcatPills" style="margin-bottom:0;"></div>
           <button class="btn btn-gold-outline" id="reloadDataBtn" type="button">ACTUALISER</button>
         </div>
-
-        <!-- Pharmacy ordonnance quick box -->
         <div class="panel hidden" id="ordonnanceBox" style="margin-bottom:18px;">
           <h3 style="font-family:'Cinzel',serif; color:var(--gold-soft); font-size:1rem; margin-bottom:8px;">ORDONNANCE PHARMACIE</h3>
           <div class="form-grid">
@@ -987,14 +287,11 @@
           </div>
           <div class="feedback-msg" id="ordoFeedback"></div>
         </div>
-
         <div id="dynamicCategoriesContainer"></div>
       </section>
       <section id="stepMenu" class="hidden">
         <div class="menu-header-bar">
-          <button class="btn btn-ghost" id="backToRestaurantsBtn" type="button">
-            ← RETOUR
-          </button>
+          <button class="btn btn-ghost" id="backToRestaurantsBtn" type="button">← RETOUR</button>
           <h2 class="menu-resto-title" id="menuHeading">MENU</h2>
         </div>
         <div class="menu-cat-pills" id="menuCatPills" aria-label="Catégories du menu"></div>
@@ -1005,167 +302,70 @@
             <div style="font-weight: 700; color: var(--gold-soft); font-size: 1.04rem;" id="step2SummaryTotal">0.000 TND</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-gold-outline" id="addStoreToMultiBtn" type="button">
-              + AJOUTER AU PANIER MULTI
-            </button>
-            <button class="btn btn-copper" id="confirmCartBtn" type="button">
-              CONTINUER VERS LA LIVRAISON →
-            </button>
+            <button class="btn btn-gold-outline" id="addStoreToMultiBtn" type="button">+ AJOUTER AU PANIER MULTI</button>
+            <button class="btn btn-copper" id="confirmCartBtn" type="button">CONTINUER VERS LA LIVRAISON →</button>
           </div>
         </div>
         <div class="feedback-msg" id="menuFeedback"></div>
       </section>
       <section id="stepCheckout" class="panel hidden">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
-          <h2 style="font-family: 'Cinzel', serif; color: var(--gold-soft); font-size: 1.12rem; text-transform: uppercase;">
-            LIVRAISON, GPS &amp; VALIDATION
-          </h2>
-          <button class="btn btn-ghost" id="backToMenuBtn" type="button">
-            ← RETOUR AU MENU
-          </button>
+          <h2 style="font-family: 'Cinzel', serif; color: var(--gold-soft); font-size: 1.12rem; text-transform: uppercase;">LIVRAISON, GPS &amp; VALIDATION</h2>
+          <button class="btn btn-ghost" id="backToMenuBtn" type="button">← RETOUR AU MENU</button>
         </div>
         <form id="orderForm" style="margin-top: 16px;">
           <div class="form-grid">
-            <div class="input-group">
-              <label for="clientName">Nom complet *</label>
-              <input class="input" id="clientName" name="clientName" type="text" required placeholder="Votre nom" />
-            </div>
-            <div class="input-group">
-              <label for="clientPhone">Téléphone *</label>
-              <input class="input" id="clientPhone" name="clientPhone" type="tel" required placeholder="Ex. 20 123 456" />
-            </div>
-            <div class="input-group">
-              <label for="clientAddress">Adresse / Repère *</label>
-              <input class="input" id="clientAddress" name="clientAddress" type="text" required placeholder="Rue, quartier ou point de repère" />
-            </div>
-            <div class="input-group">
-              <label for="stopAddress">Arrêt supplémentaire / Stop (optionnel)</label>
-              <input class="input" id="stopAddress" name="stopAddress" type="text" placeholder="2ème arrêt ou point de passage" />
-            </div>
+            <div class="input-group"><label for="clientName">Nom complet *</label><input class="input" id="clientName" name="clientName" type="text" required placeholder="Votre nom" /></div>
+            <div class="input-group"><label for="clientPhone">Téléphone *</label><input class="input" id="clientPhone" name="clientPhone" type="tel" required placeholder="Ex. 20 123 456" /></div>
+            <div class="input-group"><label for="clientAddress">Adresse / Repère *</label><input class="input" id="clientAddress" name="clientAddress" type="text" required placeholder="Rue, quartier ou point de repère" /></div>
+            <div class="input-group"><label for="stopAddress">Arrêt supplémentaire / Stop (optionnel)</label><input class="input" id="stopAddress" name="stopAddress" type="text" placeholder="2ème arrêt ou point de passage" /></div>
           </div>
           <div class="input-group" style="margin-top: 12px;">
             <label for="orderNotes">Notes de commande / Paiement (optionnel)</label>
             <textarea id="orderNotes" name="orderNotes" rows="2" placeholder="Paiement à la livraison, sans piment, appeler à l'arrivée..."></textarea>
           </div>
           <div class="gps-row">
-            <button type="button" class="btn btn-gold-outline" id="gpsBtn">
-              ME LOCALISER (GPS)
-            </button>
+            <button type="button" class="btn btn-gold-outline" id="gpsBtn">ME LOCALISER (GPS)</button>
             <span class="gps-status" id="gpsStatus">Position GPS non renseignée.</span>
           </div>
           <div id="cartItems" style="margin-top: 14px;"></div>
           <div style="margin-top: 12px; display: flex; justify-content: space-between; font-size: 0.92rem; color: var(--text-muted);">
-            <span>
-              FRAIS DE LIVRAISON
-              <button type="button" class="info-i-btn" id="deliveryInfoBtn" title="Infos calcul livraison">i</button>
-            </span>
+            <span>FRAIS DE LIVRAISON <button type="button" class="info-i-btn" id="deliveryInfoBtn" title="Infos calcul livraison">i</button></span>
             <span id="checkoutDeliveryFee">SELON ZONE / GPS</span>
           </div>
-          <div class="info-note-box" id="deliveryInfoBox">
-            Calculé selon les distances réelles inclus les deux arrêts.
-          </div>
-          <div id="checkoutSurchargeRow" class="surcharge-line">
-            <span id="checkoutSurchargeLabel">MAJORATION</span>
-            <span id="checkoutSurchargeAmount">+0.000 TND</span>
-          </div>
-          <div style="margin-top: 10px; display: flex; justify-content: space-between; font-weight: 700; color: var(--gold-soft);">
-            <span>TOTAL À PAYER</span>
-            <span id="cartTotal">0.000 TND</span>
-          </div>
-          <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
-            <button type="submit" class="btn btn-copper" id="submitOrderBtn">
-              VALIDER LA COMMANDE
-            </button>
-          </div>
+          <div class="info-note-box" id="deliveryInfoBox">Calculé selon les distances réelles inclus les deux arrêts.</div>
+          <div id="checkoutSurchargeRow" class="surcharge-line"><span id="checkoutSurchargeLabel">MAJORATION</span><span id="checkoutSurchargeAmount">+0.000 TND</span></div>
+          <div style="margin-top: 10px; display: flex; justify-content: space-between; font-weight: 700; color: var(--gold-soft);"><span>TOTAL À PAYER</span><span id="cartTotal">0.000 TND</span></div>
+          <div style="margin-top: 16px; display: flex; justify-content: flex-end;"><button type="submit" class="btn btn-copper" id="submitOrderBtn">VALIDER LA COMMANDE</button></div>
           <div class="feedback-msg" id="orderFeedback"></div>
         </form>
       </section>
       <section id="stepBillPay" class="panel hidden">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
-          <h2 style="font-family: 'Cinzel', serif; color: var(--gold-soft); font-size: 1.12rem; text-transform: uppercase;">
-            DEMANDE DE PAIEMENT DE FACTURE
-          </h2>
-          <button class="btn btn-ghost" id="backFromBillBtn" type="button">
-            ← RETOUR
-          </button>
+          <h2 style="font-family: 'Cinzel', serif; color: var(--gold-soft); font-size: 1.12rem; text-transform: uppercase;">DEMANDE DE PAIEMENT DE FACTURE</h2>
+          <button class="btn btn-ghost" id="backFromBillBtn" type="button">← RETOUR</button>
         </div>
-        <div class="bill-note-box">
-          Paiement uniquement en espèces et au comptant, sans chèques, virements, cartes ni paiements différés ; les documents et montants doivent être complets et exacts, et seules les factures ordinaires sont acceptées, hors amendes, litiges ou démarches particulières, sans aucune responsabilité en cas de pièce ou donnée manquante.
-        </div>
+        <div class="bill-note-box">Paiement uniquement en espèces et au comptant, sans chèques, virements, cartes ni paiements différés ; les documents et montants doivent être complets et exacts, et seules les factures ordinaires sont acceptées, hors amendes, litiges ou démarches particulières, sans aucune responsabilité en cas de pièce ou donnée manquante.</div>
         <form id="billForm" style="margin-top: 16px;">
           <div class="form-grid">
-            <div class="input-group">
-              <label for="billZone">Zone *</label>
-              <select id="billZone" name="billZone" required>
-                <option value="Ajim">AJIM</option>
-                <option value="Houmt Souk">HOUMT SOUK</option>
-              </select>
-            </div>
-            <div class="input-group">
-              <label for="billType">Type de facture *</label>
-              <select id="billType" name="billType" required>
-                <option value="Électricité / Gaz (STEG)">Électricité / Gaz (STEG)</option>
-                <option value="Eau (SONEDE)">Eau (SONEDE)</option>
-                <option value="Téléphone / Internet">Téléphone / Internet</option>
-                <option value="Autre facture">Autre facture</option>
-              </select>
-            </div>
-            <div class="input-group">
-              <label for="billRef">Numéro / Référence facture *</label>
-              <input class="input" id="billRef" name="billRef" type="text" required placeholder="Ex. Réf. compteur ou facture" />
-            </div>
-            <div class="input-group">
-              <label for="billAmount">Montant de la facture (TND) *</label>
-              <input class="input" id="billAmount" name="billAmount" type="number" step="0.001" min="0" required placeholder="Ex. 45.500" />
-            </div>
-            <div class="input-group">
-              <label for="billClientName">Nom complet *</label>
-              <input class="input" id="billClientName" name="billClientName" type="text" required placeholder="Votre nom" />
-            </div>
-            <div class="input-group">
-              <label for="billClientPhone">Téléphone *</label>
-              <input class="input" id="billClientPhone" name="billClientPhone" type="tel" required placeholder="Ex. 20 123 456" />
-            </div>
-            <div class="input-group">
-              <label for="billClientAddress">Adresse de collecte *</label>
-              <input class="input" id="billClientAddress" name="billClientAddress" type="text" required placeholder="Rue, quartier ou repère" />
-            </div>
+            <div class="input-group"><label for="billZone">Zone *</label><select id="billZone" name="billZone" required><option value="Ajim">AJIM</option><option value="Houmt Souk">HOUMT SOUK</option></select></div>
+            <div class="input-group"><label for="billType">Type de facture *</label><select id="billType" name="billType" required><option value="Électricité / Gaz (STEG)">Électricité / Gaz (STEG)</option><option value="Eau (SONEDE)">Eau (SONEDE)</option><option value="Téléphone / Internet">Téléphone / Internet</option><option value="Autre facture">Autre facture</option></select></div>
+            <div class="input-group"><label for="billRef">Numéro / Référence facture *</label><input class="input" id="billRef" name="billRef" type="text" required placeholder="Ex. Réf. compteur ou facture" /></div>
+            <div class="input-group"><label for="billAmount">Montant de la facture (TND) *</label><input class="input" id="billAmount" name="billAmount" type="number" step="0.001" min="0" required placeholder="Ex. 45.500" /></div>
+            <div class="input-group"><label for="billClientName">Nom complet *</label><input class="input" id="billClientName" name="billClientName" type="text" required placeholder="Votre nom" /></div>
+            <div class="input-group"><label for="billClientPhone">Téléphone *</label><input class="input" id="billClientPhone" name="billClientPhone" type="tel" required placeholder="Ex. 20 123 456" /></div>
+            <div class="input-group"><label for="billClientAddress">Adresse de collecte *</label><input class="input" id="billClientAddress" name="billClientAddress" type="text" required placeholder="Rue, quartier ou repère" /></div>
           </div>
-          <div class="input-group" style="margin-top: 12px;">
-            <label for="billNotes">Notes / Précisions (optionnel)</label>
-            <textarea id="billNotes" name="billNotes" rows="2" placeholder="Espèces uniquement + facture à remettre au livreur..."></textarea>
-          </div>
-          <div class="gps-row">
-            <button type="button" class="btn btn-gold-outline" id="billGpsBtn">
-              ME LOCALISER (GPS)
-            </button>
-            <span class="gps-status" id="billGpsStatus">Position GPS non renseignée.</span>
-          </div>
-          <div style="margin-top: 14px; display: flex; justify-content: space-between; font-size: 0.92rem; color: var(--text-muted);">
-            <span>LIVRAISON / FRAIS FIXES (ESPÈCES UNIQUEMENT)</span>
-            <span id="billServiceFeeDisplay">5.000 TND</span>
-          </div>
-          <div id="billSurchargeRow" class="surcharge-line">
-            <span id="billSurchargeLabel">MAJORATION</span>
-            <span id="billSurchargeAmount">+0.000 TND</span>
-          </div>
-          <div style="margin-top: 8px; display: flex; justify-content: space-between; font-weight: 700; color: var(--gold-soft);">
-            <span>TOTAL ESPÈCES À REMETTRE AVEC LA FACTURE</span>
-            <span id="billTotalDisplay">5.000 TND</span>
-          </div>
-          <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
-            <button type="submit" class="btn btn-copper" id="submitBillBtn">
-              ENVOYER LA DEMANDE
-            </button>
-          </div>
-          <div class="bill-note-box" style="margin-top: 12px;">
-            Engagement confiance &amp; sécurité : votre facture et votre argent sont pris en charge avec rigueur et traçabilité complète, avec remise d'un reçu officiel.
-          </div>
+          <div class="input-group" style="margin-top: 12px;"><label for="billNotes">Notes / Précisions (optionnel)</label><textarea id="billNotes" name="billNotes" rows="2" placeholder="Espèces uniquement + facture à remettre au livreur..."></textarea></div>
+          <div class="gps-row"><button type="button" class="btn btn-gold-outline" id="billGpsBtn">ME LOCALISER (GPS)</button><span class="gps-status" id="billGpsStatus">Position GPS non renseignée.</span></div>
+          <div style="margin-top: 14px; display: flex; justify-content: space-between; font-size: 0.92rem; color: var(--text-muted);"><span>LIVRAISON / FRAIS FIXES (ESPÈCES UNIQUEMENT)</span><span id="billServiceFeeDisplay">5.000 TND</span></div>
+          <div id="billSurchargeRow" class="surcharge-line"><span id="billSurchargeLabel">MAJORATION</span><span id="billSurchargeAmount">+0.000 TND</span></div>
+          <div style="margin-top: 8px; display: flex; justify-content: space-between; font-weight: 700; color: var(--gold-soft);"><span>TOTAL ESPÈCES À REMETTRE AVEC LA FACTURE</span><span id="billTotalDisplay">5.000 TND</span></div>
+          <div style="margin-top: 16px; display: flex; justify-content: flex-end;"><button type="submit" class="btn btn-copper" id="submitBillBtn">ENVOYER LA DEMANDE</button></div>
+          <div class="bill-note-box" style="margin-top: 12px;">Engagement confiance &amp; sécurité : votre facture et votre argent sont pris en charge avec rigueur et traçabilité complète, avec remise d'un reçu officiel.</div>
           <div class="feedback-msg" id="billFeedback"></div>
         </form>
       </section>
-
-      <!-- Multi-store cart panel -->
       <section id="stepMultiCart" class="panel hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
           <h2 style="font-family:'Cinzel',serif; color:var(--gold-soft); font-size:1.12rem;">PANIER MULTI-ÉTABLISSEMENTS</h2>
@@ -1173,49 +373,28 @@
         </div>
         <div id="multiCartList"></div>
         <div class="form-grid">
-          <div class="input-group">
-            <label for="multiStopAddr">Arrêt / Stop supplémentaire</label>
-            <input class="input" id="multiStopAddr" type="text" placeholder="Ex. 2ème arrêt" />
-          </div>
-          <div class="input-group">
-            <label for="multiClientName">Nom complet *</label>
-            <input class="input" id="multiClientName" type="text" placeholder="Votre nom" />
-          </div>
-          <div class="input-group">
-            <label for="multiClientPhone">Téléphone *</label>
-            <input class="input" id="multiClientPhone" type="tel" placeholder="Ex. 20 123 456" />
-          </div>
-          <div class="input-group">
-            <label for="multiClientAddr">Adresse livraison *</label>
-            <input class="input" id="multiClientAddr" type="text" placeholder="Adresse finale" />
-          </div>
+          <div class="input-group"><label for="multiStopAddr">Arrêt / Stop supplémentaire</label><input class="input" id="multiStopAddr" type="text" placeholder="Ex. 2ème arrêt" /></div>
+          <div class="input-group"><label for="multiClientName">Nom complet *</label><input class="input" id="multiClientName" type="text" placeholder="Votre nom" /></div>
+          <div class="input-group"><label for="multiClientPhone">Téléphone *</label><input class="input" id="multiClientPhone" type="tel" placeholder="Ex. 20 123 456" /></div>
+          <div class="input-group"><label for="multiClientAddr">Adresse livraison *</label><input class="input" id="multiClientAddr" type="text" placeholder="Adresse finale" /></div>
         </div>
         <div style="margin-top:12px; display:flex; justify-content:space-between; color:var(--gold-soft); font-weight:700;">
-          <span>
-            FRAIS MULTI-ARRÊTS
-            <button type="button" class="info-i-btn" id="multiInfoBtn" title="Infos calcul livraison">i</button>
-          </span>
+          <span>FRAIS MULTI-ARRÊTS <button type="button" class="info-i-btn" id="multiInfoBtn" title="Infos calcul livraison">i</button></span>
           <span id="multiFeeDisplay">0.000 TND</span>
         </div>
-        <div class="info-note-box" id="multiInfoBox">
-          Calculé selon les distances réelles inclus les deux arrêts.
-        </div>
+        <div class="info-note-box" id="multiInfoBox">Calculé selon les distances réelles inclus les deux arrêts.</div>
         <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
           <button type="button" class="btn btn-ghost" id="clearMultiCartBtn">VIDER</button>
           <button type="button" class="btn btn-copper" id="submitMultiOrderBtn">VALIDER LE PANIER MULTI</button>
         </div>
         <div class="feedback-msg" id="multiFeedback"></div>
       </section>
-
-      <!-- WhatsApp broadcast helper from Sheet -->
       <section id="stepBroadcast" class="panel hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
           <h2 style="font-family:'Cinzel',serif; color:var(--gold-soft); font-size:1.12rem;">MESSAGES GROUPÉS WHATSAPP (SHEET)</h2>
           <button type="button" class="btn btn-ghost" id="backFromBroadcastBtn">← RETOUR</button>
         </div>
-        <p class="resto-meta" style="margin-bottom:10px;">
-          Collez ou chargez les contacts/messages depuis Google Sheet (un par ligne : <code>telephone | message</code>) pour ouvrir WhatsApp sur les numéros concernés.
-        </p>
+        <p class="resto-meta" style="margin-bottom:10px;">Collez ou chargez les contacts/messages depuis Google Sheet (un par ligne : <code>telephone | message</code>) pour ouvrir WhatsApp sur les numéros concernés.</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
           <button type="button" class="btn btn-gold-outline" id="loadSheetContactsBtn">CHARGER DEPUIS SHEET</button>
         </div>
@@ -1223,7 +402,6 @@
         <div id="broadcastActions" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;"></div>
         <div class="feedback-msg" id="broadcastFeedback"></div>
       </section>
-
       <div id="clientOrderTracker" style="display:none; margin-top:16px; padding:14px; border-radius:12px; border:1px solid #d4af37; background:#141414; color:#f5f5f5;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <strong>Suivi de commande : <span id="trackerRef">-</span></strong>
@@ -1242,8 +420,6 @@
         <small id="billTrackerMeta" style="display:block; color:#a3a3a3;"></small>
         <button type="button" id="billTrackerRefreshBtn" style="margin-top:10px; padding:8px 12px; border-radius:8px; border:none; background:#d4af37; color:#111; font-weight:600; cursor:pointer;">Actualiser le statut</button>
       </div>
-
-      <!-- Rating box -->
       <section class="panel" id="ratingBox" style="margin-top:18px;">
         <h3 style="font-family:'Cinzel',serif; color:var(--gold-soft); font-size:1rem; margin-bottom:8px;">ÉVALUER THE GOAT</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -1261,25 +437,11 @@
       </section>
     </div>
     <section class="highlights-grid" aria-label="Points forts du service">
-      <div class="highlight-card">
-        <div class="highlight-icon" aria-hidden="true">🍽️</div>
-        <div class="highlight-title">CHOIX VARIÉ</div>
-        <div class="highlight-desc">Restaurants, cafés et adresses locales à Ajim &amp; Houmt Souk.</div>
-      </div>
-      <div class="highlight-card">
-        <div class="highlight-icon" aria-hidden="true">⚡</div>
-        <div class="highlight-title">LIVRAISON RAPIDE</div>
-        <div class="highlight-desc">Prise en charge directe avec calcul GPS jusqu'à vous.</div>
-      </div>
-      <div class="highlight-card">
-        <div class="highlight-icon" aria-hidden="true">📍</div>
-        <div class="highlight-title">SERVICE DE PROXIMITÉ</div>
-        <div class="highlight-desc">Service local fiable et attentif à Djerba.</div>
-      </div>
+      <div class="highlight-card"><div class="highlight-icon" aria-hidden="true">🍽️</div><div class="highlight-title">CHOIX VARIÉ</div><div class="highlight-desc">Restaurants, cafés et adresses locales à Ajim &amp; Houmt Souk.</div></div>
+      <div class="highlight-card"><div class="highlight-icon" aria-hidden="true">⚡</div><div class="highlight-title">LIVRAISON RAPIDE</div><div class="highlight-desc">Prise en charge directe avec calcul GPS jusqu'à vous.</div></div>
+      <div class="highlight-card"><div class="highlight-icon" aria-hidden="true">📍</div><div class="highlight-title">SERVICE DE PROXIMITÉ</div><div class="highlight-desc">Service local fiable et attentif à Djerba.</div></div>
     </section>
-    <footer class="site-footer">
-      THE GOAT — DJERBA DELIVERY • AJIM &amp; HOUMT SOUK
-    </footer>
+    <footer class="site-footer">THE GOAT — DJERBA DELIVERY • AJIM &amp; HOUMT SOUK</footer>
     <div style="display:flex; justify-content:center; margin-top:16px; margin-bottom:10px;">
       <button type="button" class="btn btn-ghost" id="soundToggleBtn" aria-label="Son">🔊 SON ACTIVÉ</button>
     </div>
@@ -1287,8 +449,9 @@
   <script>
     const APPS_SCRIPT_URL =
       "https://script.google.com/macros/s/AKfycbybbw3yxfctVXCSC5u3xlV0qy1BAxeX0LI1L9qnSkanU0RNW3VhLPcbMZ4QaiG2D4Z7/exec";
+    const ADMIN_TOKEN = "GOAT2026";
     const MAX_DELIVERY_KM = 12;
-    const BILL_SERVICE_FEE_TND = 5.0; // ثابت 5 دنانير لكل فاتورة
+    const BILL_SERVICE_FEE_TND = 5.0;
     const NIGHT_START_HOUR = 20;
     const NIGHT_END_HOUR = 5;
     const NIGHT_SURCHARGE_TND = 1.0;
@@ -1296,23 +459,12 @@
     window.TG_EXTRA_FEE = Boolean(window.TG_EXTRA_FEE);
     const OUT_OF_ZONE_MSG =
       "Désolé, votre localisation est hors de notre secteur de livraison actuel (Ajim / Houmt Souk).";
-    const FALLBACK_DATA = {
-      restaurants: [],
-      menus: [],
-      pubs: []
-    };
+    const FALLBACK_DATA = { restaurants: [], menus: [], pubs: [] };
     const state = {
-      step: 1,
-      hub: "food",
-      subcat: "ALL",
-      zone: "Ajim",
-      restaurants: [],
-      menus: [],
-      pubs: [],
-      selectedRestaurant: null,
-      selectedMenuCategory: "ALL",
-      cart: {},
-      multiCart: [],
+      step: 1, hub: "food", subcat: "ALL", zone: "Ajim",
+      restaurants: [], menus: [], pubs: [],
+      selectedRestaurant: null, selectedMenuCategory: "ALL",
+      cart: {}, multiCart: [],
       gps: { lat: "", lng: "", mapUrl: "" },
       billGps: { lat: "", lng: "", mapUrl: "" }
     };
@@ -1374,12 +526,20 @@
       submitBillBtn: document.getElementById("submitBillBtn"),
       billFeedback: document.getElementById("billFeedback")
     };
+    function initAdminBroadcastAccess() {
+      const btn = document.getElementById("openBroadcastBtn");
+      if (!btn) return;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("admin") === ADMIN_TOKEN) {
+        try { localStorage.setItem("tg_admin_ok", "1"); } catch (_) {}
+      }
+      let isAdmin = false;
+      try { isAdmin = localStorage.getItem("tg_admin_ok") === "1"; } catch (_) {}
+      btn.classList.toggle("hidden", !isAdmin);
+    }
     function getActiveSurcharges(dateObj = new Date()) {
       const h = dateObj.getHours();
-      const nightActive =
-        NIGHT_START_HOUR > NIGHT_END_HOUR
-          ? h >= NIGHT_START_HOUR || h < NIGHT_END_HOUR
-          : h >= NIGHT_START_HOUR && h < NIGHT_END_HOUR;
+      const nightActive = NIGHT_START_HOUR > NIGHT_END_HOUR ? (h >= NIGHT_START_HOUR || h < NIGHT_END_HOUR) : (h >= NIGHT_START_HOUR && h < NIGHT_END_HOUR);
       const conditionActive = Boolean(window.TG_EXTRA_FEE);
       const nightFee = nightActive ? NIGHT_SURCHARGE_TND : 0;
       const conditionFee = conditionActive ? EXTRA_CONDITION_TND : 0;
@@ -1392,18 +552,11 @@
     function updateSurchargeRowUI(rowEl, labelEl, amountEl, info) {
       if (!rowEl || !labelEl || !amountEl) return;
       if (!info.nightActive && !info.conditionActive) {
-        rowEl.style.display = "none";
-        labelEl.textContent = "";
-        amountEl.textContent = "+0.000 TND";
-        return;
+        rowEl.style.display = "none"; labelEl.textContent = ""; amountEl.textContent = "+0.000 TND"; return;
       }
-      rowEl.style.display = "flex";
-      labelEl.textContent = info.label;
-      amountEl.textContent = `+${info.total.toFixed(3)} TND`;
+      rowEl.style.display = "flex"; labelEl.textContent = info.label; amountEl.textContent = `+${info.total.toFixed(3)} TND`;
     }
-    let audioCtx = null;
-    let soundEnabled = true;
-    let welcomePlayed = false;
+    let audioCtx = null, soundEnabled = true, welcomePlayed = false;
     function getAudioContext_() {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return null;
@@ -1414,69 +567,40 @@
     function playGoatSound(type = "welcome") {
       if (!soundEnabled) return;
       try {
-        const ctx = getAudioContext_();
-        if (!ctx) return;
+        const ctx = getAudioContext_(); if (!ctx) return;
         const now = ctx.currentTime;
         const notes = type === "success" ? [523.25, 659.25, 783.99] : [440, 554.37, 659.25];
         notes.forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now + i * 0.08);
           gain.gain.setValueAtTime(0.0001, now + i * 0.08);
           gain.gain.exponentialRampToValueAtTime(0.09, now + i * 0.08 + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.24);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + i * 0.08);
-          osc.stop(now + i * 0.08 + 0.25);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + i * 0.08); osc.stop(now + i * 0.08 + 0.25);
         });
       } catch (_) {}
     }
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-    function toUpper(str) {
-      return String(str ?? "").trim().toLocaleUpperCase("fr-FR");
-    }
+    function escapeHtml(str) { return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function toUpper(str) { return String(str ?? "").trim().toLocaleUpperCase("fr-FR"); }
     function normalizeImageUrl(val) {
       let cleaned = String(val ?? "").trim();
       if (!cleaned) return "";
       const driveFileMatch = cleaned.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (driveFileMatch && driveFileMatch[1]) {
-        return `https://drive.google.com/thumbnail?id=${driveFileMatch[1]}&sz=w400`;
-      }
+      if (driveFileMatch && driveFileMatch[1]) return `https://drive.google.com/thumbnail?id=${driveFileMatch[1]}&sz=w400`;
       const driveIdMatch = cleaned.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (cleaned.includes("drive.google.com") && driveIdMatch && driveIdMatch[1]) {
-        return `https://drive.google.com/thumbnail?id=${driveIdMatch[1]}&sz=w400`;
-      }
-      if (cleaned.includes("dropbox.com")) {
-        cleaned = cleaned.replace("www.dropbox.com", "dl.dropboxusercontent.com").replace(/[?&]dl=0/, "");
-      }
-      if (/^https?:\/\//i.test(cleaned) || cleaned.startsWith("./") || cleaned.startsWith("/")) {
-        return cleaned;
-      }
-      if (/^[a-zA-Z0-9_./-]+\.(png|jpe?g|webp|gif|svg|mp4|webm|ogg)$/i.test(cleaned)) {
-        return cleaned.startsWith(".") ? cleaned : `./${cleaned}`;
-      }
+      if (cleaned.includes("drive.google.com") && driveIdMatch && driveIdMatch[1]) return `https://drive.google.com/thumbnail?id=${driveIdMatch[1]}&sz=w400`;
+      if (cleaned.includes("dropbox.com")) cleaned = cleaned.replace("www.dropbox.com", "dl.dropboxusercontent.com").replace(/[?&]dl=0/, "");
+      if (/^https?:\/\//i.test(cleaned) || cleaned.startsWith("./") || cleaned.startsWith("/")) return cleaned;
+      if (/^[a-zA-Z0-9_./-]+\.(png|jpe?g|webp|gif|svg|mp4|webm|ogg)$/i.test(cleaned)) return cleaned.startsWith(".") ? cleaned : `./${cleaned}`;
       return "";
     }
-    function isVideoUrl(url) {
-      return /\.(mp4|webm|ogg)(\?|#|$)/i.test(String(url ?? "").trim());
-    }
+    function isVideoUrl(url) { return /\.(mp4|webm|ogg)(\?|#|$)/i.test(String(url ?? "").trim()); }
     function renderMediaElement(rawUrl, altText, className) {
       const safeUrl = normalizeImageUrl(rawUrl);
       if (!safeUrl) return "";
-      const escapedUrl = escapeHtml(safeUrl);
-      const escapedAlt = escapeHtml(altText);
-      const escapedClass = escapeHtml(className);
-      if (isVideoUrl(safeUrl)) {
-        return `<video src="${escapedUrl}" class="${escapedClass}" autoplay loop muted playsinline controls preload="metadata"></video>`;
-      }
+      const escapedUrl = escapeHtml(safeUrl), escapedAlt = escapeHtml(altText), escapedClass = escapeHtml(className);
+      if (isVideoUrl(safeUrl)) return `<video src="${escapedUrl}" class="${escapedClass}" autoplay loop muted playsinline controls preload="metadata"></video>`;
       return `<img src="${escapedUrl}" alt="${escapedAlt}" class="${escapedClass}" referrerpolicy="no-referrer" />`;
     }
     function initParticles() {
@@ -1487,8 +611,7 @@
         dot.className = "particle";
         const size = (Math.random() * 3.2 + 1.8).toFixed(1);
         const isCopper = i % 3 === 0;
-        dot.style.width = `${size}px`;
-        dot.style.height = `${size}px`;
+        dot.style.width = `${size}px`; dot.style.height = `${size}px`;
         dot.style.left = `${(Math.random() * 100).toFixed(2)}%`;
         dot.style.background = isCopper ? "#df6d43" : "#e3c58b";
         dot.style.boxShadow = isCopper ? "0 0 8px rgba(223, 109, 67, 0.7)" : "0 0 8px rgba(227, 197, 139, 0.7)";
@@ -1509,16 +632,11 @@
       el.billBanner.classList.toggle("hidden", stepNum !== 1);
       if (stepNum === 2) renderMenus();
       if (stepNum === 3) renderCheckoutCart();
-      if (stepNum === 4) {
-        if (el.billZone) el.billZone.value = state.zone;
-        updateBillTotals();
-      }
+      if (stepNum === 4) { if (el.billZone) el.billZone.value = state.zone; updateBillTotals(); }
       if (stepNum === 5) renderMultiCart();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    function normalizeText(v) {
-      return String(v ?? "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    }
+    function normalizeText(v) { return String(v ?? "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
     function getField(obj, keys, fallback = "") {
       if (!obj || typeof obj !== "object") return fallback;
       for (const k of keys) {
@@ -1532,10 +650,7 @@
       const rawType = String(getField(place, ["type", "categorie", "catégorie", "genre", "kind"], "")).trim();
       const normType = normalizeText(rawType);
       const name = normalizeText(getField(place, ["nom", "name", "restaurant", "titre"], ""));
-      if (!normType) {
-        if (name.startsWith("cafe ") || name.includes(" café") || name.includes(" cafe")) return "cafe";
-        return "restaurant";
-      }
+      if (!normType) return (name.startsWith("cafe ") || name.includes(" café") || name.includes(" cafe")) ? "cafe" : "restaurant";
       if (["cafe", "café", "cafes", "cafés"].includes(normType) || normType.includes("coffee")) return "cafe";
       if (["restaurant", "restaurants", "resto", "restos"].includes(normType)) return "restaurant";
       if (["patisserie", "pâtisserie", "patisseries", "pâtisseries"].includes(normType)) return "patisserie";
@@ -1545,23 +660,13 @@
     }
     function getCategorySectionTitle(categoryKey, samplePlace, zoneUpper) {
       const rawType = String(getField(samplePlace, ["type", "categorie", "catégorie", "genre", "kind"], "")).trim();
-      const labelMap = {
-        restaurant: "RESTAURANTS",
-        cafe: "CAFÉS",
-        patisserie: "PÂTISSERIES",
-        pharmacie: "PHARMACIES",
-        boutique: "BOUTIQUES"
-      };
+      const labelMap = { restaurant: "RESTAURANTS", cafe: "CAFÉS", patisserie: "PÂTISSERIES", pharmacie: "PHARMACIES", boutique: "BOUTIQUES" };
       let label = labelMap[categoryKey];
-      if (!label) {
-        const base = toUpper(rawType || categoryKey);
-        label = base.endsWith("S") ? base : `${base}S`;
-      }
+      if (!label) { const base = toUpper(rawType || categoryKey); label = base.endsWith("S") ? base : `${base}S`; }
       return `${label} — ${zoneUpper}`;
     }
     function getMenuItemCategoryKey(item) {
-      const rawCat = String(getField(item, ["catégorie", "categorie", "category", "type", "famille"], "")).trim();
-      const norm = normalizeText(rawCat);
+      const norm = normalizeText(String(getField(item, ["catégorie", "categorie", "category", "type", "famille"], "")).trim());
       if (!norm) return "autres";
       if (["pizza", "pizzas"].includes(norm)) return "pizza";
       if (["tabouna", "tabounas"].includes(norm)) return "tabouna";
@@ -1573,46 +678,34 @@
     }
     function getMenuItemCategoryLabel(catKey, sampleItem) {
       const rawCat = String(getField(sampleItem, ["catégorie", "categorie", "category", "type", "famille"], "")).trim();
-      const map = {
-        pizza: "PIZZAS", tabouna: "TABOUNA", tacos: "TACOS", burger: "BURGERS",
-        bowl: "BOWLS", ciabatta: "CIABATTA", autres: "AUTRES"
-      };
+      const map = { pizza: "PIZZAS", tabouna: "TABOUNA", tacos: "TACOS", burger: "BURGERS", bowl: "BOWLS", ciabatta: "CIABATTA", autres: "AUTRES" };
       return map[catKey] || toUpper(rawCat || catKey);
     }
     function parsePriceNum(val) {
       if (typeof val === "number") return Number.isFinite(val) ? val : 0;
-      const cleaned = String(val ?? "0").replace(",", ".").replace(/[^\d.-]/g, "");
-      const n = parseFloat(cleaned);
+      const n = parseFloat(String(val ?? "0").replace(",", ".").replace(/[^\d.-]/g, ""));
       return Number.isFinite(n) ? n : 0;
     }
-    function formatPrice(val) {
-      return `${parsePriceNum(val).toFixed(3)} TND`;
-    }
+    function formatPrice(val) { return `${parsePriceNum(val).toFixed(3)} TND`; }
     function isRestaurantOpen(r) {
       const reposRaw = String(getField(r, ["repos", "jour_repos", "jour de repos", "conge", "congé", "ferme_jour", "jour_ferme"], "")).trim();
       if (reposRaw) {
         const dayNamesByIndex = {
-          0: ["dimanche", "sunday", "الاحد", "الأحد", "احد", "أحد"],
-          1: ["lundi", "monday", "الاثنين", "الإثنين", "اثنين", "إثنين"],
-          2: ["mardi", "tuesday", "الثلاثاء", "ثلاثاء"],
-          3: ["mercredi", "wednesday", "الاربعاء", "الأربعاء", "اربعاء", "أربعاء"],
-          4: ["jeudi", "thursday", "الخميس", "خميس"],
-          5: ["vendredi", "friday", "الجمعة", "جمعة"],
-          6: ["samedi", "saturday", "السبت", "سبت"]
+          0: ["dimanche", "sunday", "الاحد", "الأحد"], 1: ["lundi", "monday", "الاثنين", "الإثنين"],
+          2: ["mardi", "tuesday", "الثلاثاء"], 3: ["mercredi", "wednesday", "الاربعاء", "الأربعاء"],
+          4: ["jeudi", "thursday", "الخميس"], 5: ["vendredi", "friday", "الجمعة"], 6: ["samedi", "saturday", "السبت"]
         };
         const todayAliases = dayNamesByIndex[new Date().getDay()] || [];
         const reposTokens = normalizeText(reposRaw).split(/[,;/|&+\-\s]+/).filter(Boolean);
         if (reposTokens.some((tok) => todayAliases.map(normalizeText).includes(tok))) return false;
       }
-      const raw = String(getField(r, ["statut", "status", "etat", "état", "ouvert", "disponible"], "open")).trim();
-      const norm = normalizeText(raw);
+      const norm = normalizeText(String(getField(r, ["statut", "status", "etat", "état", "ouvert", "disponible"], "open")).trim());
       if (["ferme", "fermé", "closed", "false", "0", "non", "inactif"].includes(norm)) return false;
       const rangeMatch = norm.match(/(\d{1,2})(?::(\d{2}))?\s*h?\s*(?:-|–|—|a|à|to)\s*(\d{1,2})(?::(\d{2}))?\s*h?/);
       if (rangeMatch) {
         const startMins = parseInt(rangeMatch[1], 10) * 60 + parseInt(rangeMatch[2] || "0", 10);
         const endMins = parseInt(rangeMatch[3], 10) * 60 + parseInt(rangeMatch[4] || "0", 10);
-        const now = new Date();
-        const nowMins = now.getHours() * 60 + now.getMinutes();
+        const now = new Date(), nowMins = now.getHours() * 60 + now.getMinutes();
         return endMins >= startMins ? (nowMins >= startMins && nowMins < endMins) : (nowMins >= startMins || nowMins < endMins);
       }
       return true;
@@ -1631,173 +724,80 @@
       }
       return [];
     }
-    function mergeWithFallback(sheetList) {
-      return Array.isArray(sheetList) ? sheetList : [];
-    }
+    function mergeWithFallback(sheetList) { return Array.isArray(sheetList) ? sheetList : []; }
     function renderPubs() {
       const activePubs = (state.pubs || []).filter(isActivePub);
-      if (!activePubs.length) {
-        el.pubSection.innerHTML = "";
-        return;
-      }
+      if (!activePubs.length) { el.pubSection.innerHTML = ""; return; }
       el.pubSection.innerHTML = activePubs.map((p) => {
         const titleUpper = toUpper(getField(p, ["titre", "title", "nom", "offre"], "OFFRE SPÉCIALE"));
         const desc = escapeHtml(getField(p, ["description", "desc", "texte", "message"], ""));
         const tag = escapeHtml(toUpper(getField(p, ["badge", "tag", "categorie", "catégorie"], "PUB")));
         const rawImg = getField(p, ["image", "img", "photo", "video", "url", "image_url", "photo_url", "visuel"], "");
-        return `
-          <div class="pub-card">
-            <div style="flex:1; min-width:200px;">
-              <span class="pub-tag">${tag}</span>
-              <div class="pub-title">${escapeHtml(titleUpper)}</div>
-              ${desc ? `<div class="pub-desc">${desc}</div>` : ""}
-            </div>
-            ${renderMediaElement(rawImg, titleUpper, "pub-img")}
-          </div>
-        `;
+        return `<div class="pub-card"><div style="flex:1; min-width:200px;"><span class="pub-tag">${tag}</span><div class="pub-title">${escapeHtml(titleUpper)}</div>${desc ? `<div class="pub-desc">${desc}</div>` : ""}</div>${renderMediaElement(rawImg, titleUpper, "pub-img")}</div>`;
       }).join("");
     }
-    function getRestaurantId(r) {
-      return String(getField(r, ["id", "resto_id", "restaurant_id", "code", "nom", "name"], "")).trim();
-    }
+    function getRestaurantId(r) { return String(getField(r, ["id", "resto_id", "restaurant_id", "code", "nom", "name"], "")).trim(); }
     function buildPlaceCard(r) {
-      const rawName = getField(r, ["nom", "name", "restaurant", "titre"], "ÉTABLISSEMENT");
-      const name = toUpper(rawName);
+      const name = toUpper(getField(r, ["nom", "name", "restaurant", "titre"], "ÉTABLISSEMENT"));
       const initial = escapeHtml(name.charAt(0) || "G");
       const subLabel = getField(r, ["specialite", "spécialité", "cuisine", "type", "categorie", "catégorie"], "");
       const open = isRestaurantOpen(r);
       const rawLogo = getField(r, ["logo", "photo", "image", "img", "logo_url", "image_url", "photo_url"], "");
-      const logoHtml = normalizeImageUrl(rawLogo)
-        ? renderMediaElement(rawLogo, name, "resto-logo")
-        : `<div class="resto-logo-placeholder">${initial}</div>`;
-      const rawBanner = getField(r, ["banner", "banniere", "bannière", "cover"], "");
-      const bannerHtml = renderMediaElement(rawBanner, `${name} BANNER`, "menu-img");
+      const logoHtml = normalizeImageUrl(rawLogo) ? renderMediaElement(rawLogo, name, "resto-logo") : `<div class="resto-logo-placeholder">${initial}</div>`;
+      const bannerHtml = renderMediaElement(getField(r, ["banner", "banniere", "bannière", "cover"], ""), `${name} BANNER`, "menu-img");
       const card = document.createElement("div");
       card.className = "resto-card";
-      card.innerHTML = `
-        ${bannerHtml}
-        <div class="resto-top">
-          <div class="resto-header-left">
-            ${logoHtml}
-            <div class="resto-name">${escapeHtml(name)}</div>
-          </div>
-          <span class="badge ${open ? "badge-open" : "badge-closed"}">${open ? "OUVERT" : "FERMÉ"}</span>
-        </div>
-        ${subLabel ? `<div class="resto-meta">${escapeHtml(subLabel)}</div>` : ""}
-      `;
+      card.innerHTML = `${bannerHtml}<div class="resto-top"><div class="resto-header-left">${logoHtml}<div class="resto-name">${escapeHtml(name)}</div></div><span class="badge ${open ? "badge-open" : "badge-closed"}">${open ? "OUVERT" : "FERMÉ"}</span></div>${subLabel ? `<div class="resto-meta">${escapeHtml(subLabel)}</div>` : ""}`;
       card.addEventListener("click", () => {
-        state.selectedRestaurant = r;
-        state.selectedMenuCategory = "ALL";
-        state.cart = {};
-        el.menuFeedback.className = "feedback-msg";
-        el.menuFeedback.textContent = "";
+        state.selectedRestaurant = r; state.selectedMenuCategory = "ALL"; state.cart = {};
+        el.menuFeedback.className = "feedback-msg"; el.menuFeedback.textContent = "";
         goToStep(2);
       });
       return card;
     }
     function renderHubSubcats() {
-      const pills = el.hubSubcatPills;
-      if (!pills) return;
+      const pills = el.hubSubcatPills; if (!pills) return;
       const configs = {
-        food: [
-          { key: "ALL", label: "TOUT FOOD" },
-          { key: "restaurant", label: "RESTAURANTS" },
-          { key: "cafe", label: "CAFÉS" },
-          { key: "patisserie", label: "PÂTISSERIES" }
-        ],
-        shops: [
-          { key: "ALL", label: "TOUT SHOPS" },
-          { key: "magasin", label: "MAGASIN" },
-          { key: "boucher", label: "BOUCHER" },
-          { key: "poulet", label: "POULET" },
-          { key: "hmmas", label: "HMMAS" },
-          { key: "epicerie", label: "ÉPICERIE" }
-        ],
-        pharmacy: [
-          { key: "ALL", label: "TOUT PHARMACY" },
-          { key: "biberon", label: "BIBERONS" },
-          { key: "antalgique", label: "ANTALGIQUES" },
-          { key: "soins", label: "SOINS" }
-        ],
+        food: [{ key: "ALL", label: "TOUT FOOD" }, { key: "restaurant", label: "RESTAURANTS" }, { key: "cafe", label: "CAFÉS" }, { key: "patisserie", label: "PÂTISSERIES" }],
+        shops: [{ key: "ALL", label: "TOUT SHOPS" }, { key: "magasin", label: "MAGASIN" }, { key: "boucher", label: "BOUCHER" }, { key: "poulet", label: "POULET" }, { key: "hmmas", label: "HMMAS" }, { key: "epicerie", label: "ÉPICERIE" }],
+        pharmacy: [{ key: "ALL", label: "TOUT PHARMACY" }, { key: "biberon", label: "BIBERONS" }, { key: "antalgique", label: "ANTALGIQUES" }, { key: "soins", label: "SOINS" }],
         bill: []
       };
       const list = configs[state.hub] || [];
-      pills.innerHTML = list.map((c) =>
-        `<button type="button" class="menu-pill-btn ${state.subcat === c.key ? "active" : ""}" data-subcat="${c.key}">${c.label}</button>`
-      ).join("");
+      pills.innerHTML = list.map((c) => `<button type="button" class="menu-pill-btn ${state.subcat === c.key ? "active" : ""}" data-subcat="${c.key}">${c.label}</button>`).join("");
       pills.querySelectorAll("[data-subcat]").forEach((b) => {
-        b.addEventListener("click", () => {
-          state.subcat = b.dataset.subcat;
-          renderHubSubcats();
-          renderRestaurants();
-        });
+        b.addEventListener("click", () => { state.subcat = b.dataset.subcat; renderHubSubcats(); renderRestaurants(); });
       });
-      if (el.ordonnanceBox) {
-        el.ordonnanceBox.classList.toggle("hidden", state.hub !== "pharmacy");
-      }
+      if (el.ordonnanceBox) el.ordonnanceBox.classList.toggle("hidden", state.hub !== "pharmacy");
     }
     function matchesHubAndSubcat(place) {
       const cat = getPlaceCategoryKey(place);
-      const raw = normalizeText(
-        `${getField(place, ["type", "categorie", "catégorie", "specialite", "spécialité", "sous_categorie", "nom"], "")}`
-      );
-      if (state.hub === "food") {
-        if (!["restaurant", "cafe", "patisserie"].includes(cat)) return false;
-        if (state.subcat !== "ALL" && cat !== state.subcat) return false;
-        return true;
-      }
-      if (state.hub === "shops") {
-        const isShop = cat === "boutique" || /magasin|boucher|poulet|hmmas|epicerie|shop/.test(raw);
-        if (!isShop) return false;
-        if (state.subcat === "ALL") return true;
-        return raw.includes(state.subcat);
-      }
-      if (state.hub === "pharmacy") {
-        const isPharma = cat === "pharmacie" || /pharmacie|biberon|antalgique|doliprane|paracetamol|soin/.test(raw);
-        if (!isPharma) return false;
-        if (state.subcat === "ALL") return true;
-        return raw.includes(state.subcat);
-      }
+      const raw = normalizeText(`${getField(place, ["type", "categorie", "catégorie", "specialite", "spécialité", "sous_categorie", "nom"], "")}`);
+      if (state.hub === "food") return ["restaurant", "cafe", "patisserie"].includes(cat) && (state.subcat === "ALL" || cat === state.subcat);
+      if (state.hub === "shops") return (cat === "boutique" || /magasin|boucher|poulet|hmmas|epicerie|shop/.test(raw)) && (state.subcat === "ALL" || raw.includes(state.subcat));
+      if (state.hub === "pharmacy") return (cat === "pharmacie" || /pharmacie|biberon|antalgique|doliprane|paracetamol|soin/.test(raw)) && (state.subcat === "ALL" || raw.includes(state.subcat));
       return true;
     }
     function renderRestaurants() {
       renderHubSubcats();
-      const zoneUpper = toUpper(state.zone);
-      const targetZone = normalizeText(state.zone);
+      const zoneUpper = toUpper(state.zone), targetZone = normalizeText(state.zone);
       const filtered = (state.restaurants || []).filter((r) => {
         const z = normalizeText(getField(r, ["zone", "ville", "secteur", "region", "région"], ""));
-        const zoneOk = !z || z === targetZone || z.includes(targetZone);
-        return zoneOk && matchesHubAndSubcat(r);
+        return (!z || z === targetZone || z.includes(targetZone)) && matchesHubAndSubcat(r);
       });
       el.dynamicCategoriesContainer.innerHTML = "";
       if (!filtered.length) {
-        el.dynamicCategoriesContainer.innerHTML = `
-          <div class="category-group" style="text-align:center; padding:36px 16px;">
-            <div class="section-heading" style="justify-content:center;">
-              <span>COMING SOON — ${escapeHtml(zoneUpper)}</span>
-            </div>
-            <p class="empty-state">Bientôt disponible dans cette catégorie / zone.</p>
-          </div>
-        `;
+        el.dynamicCategoriesContainer.innerHTML = `<div class="category-group" style="text-align:center; padding:36px 16px;"><div class="section-heading" style="justify-content:center;"><span>COMING SOON — ${escapeHtml(zoneUpper)}</span></div><p class="empty-state">Bientôt disponible dans cette catégorie / zone.</p></div>`;
         return;
       }
       const groupsMap = new Map();
-      filtered.forEach((place) => {
-        const catKey = getPlaceCategoryKey(place);
-        if (!groupsMap.has(catKey)) groupsMap.set(catKey, []);
-        groupsMap.get(catKey).push(place);
-      });
+      filtered.forEach((place) => { const k = getPlaceCategoryKey(place); if (!groupsMap.has(k)) groupsMap.set(k, []); groupsMap.get(k).push(place); });
       groupsMap.forEach((items, catKey) => {
-        const groupEl = document.createElement("div");
-        groupEl.className = "category-group";
-        const headingEl = document.createElement("div");
-        headingEl.className = "section-heading";
-        headingEl.innerHTML = `<span>${escapeHtml(getCategorySectionTitle(catKey, items[0], zoneUpper))}</span>`;
-        const gridEl = document.createElement("div");
-        gridEl.className = "restaurants-grid";
+        const groupEl = document.createElement("div"); groupEl.className = "category-group";
+        const headingEl = document.createElement("div"); headingEl.className = "section-heading"; headingEl.innerHTML = `<span>${escapeHtml(getCategorySectionTitle(catKey, items[0], zoneUpper))}</span>`;
+        const gridEl = document.createElement("div"); gridEl.className = "restaurants-grid";
         items.forEach((place) => gridEl.appendChild(buildPlaceCard(place)));
-        groupEl.appendChild(headingEl);
-        groupEl.appendChild(gridEl);
+        groupEl.appendChild(headingEl); groupEl.appendChild(gridEl);
         el.dynamicCategoriesContainer.appendChild(groupEl);
       });
     }
@@ -1807,8 +807,7 @@
       return rawId ? `${rawId}_${idx}` : `${name}_${idx}`;
     }
     function getRestaurantMenus() {
-      const resto = state.selectedRestaurant;
-      if (!resto) return [];
+      const resto = state.selectedRestaurant; if (!resto) return [];
       const restoId = String(getField(resto, ["id", "resto_id", "restaurant_id"], "")).trim();
       const restoName = normalizeText(getField(resto, ["nom", "name", "restaurant", "titre"], ""));
       return (state.menus || []).filter((m) => {
@@ -1832,188 +831,82 @@
       const priceNum = parsePriceNum(getField(item, ["prix", "price", "tarif"], 0));
       const rawPhoto = getField(item, ["photo", "image", "img", "video", "photo_url", "image_url", "visuel"], "");
       const currentQty = state.cart[itemKey]?.qty || 0;
-      const card = document.createElement("div");
-      card.className = "menu-card";
-      card.innerHTML = `
-        <div>
-          ${renderMediaElement(rawPhoto, name, "menu-img")}
-          <div class="menu-title">${escapeHtml(name)}</div>
-          ${desc ? `<div class="menu-desc" style="margin-top:4px;">${escapeHtml(desc)}</div>` : ""}
-        </div>
-        <div class="menu-footer">
-          <div class="menu-price">${formatPrice(priceNum)}</div>
-          <div class="qty-controls">
-            <button type="button" class="qty-btn qty-minus">-</button>
-            <input type="number" min="0" class="qty-input" value="${currentQty}" />
-            <button type="button" class="qty-btn qty-plus">+</button>
-          </div>
-        </div>
-      `;
-      const minusBtn = card.querySelector(".qty-minus");
-      const plusBtn = card.querySelector(".qty-plus");
-      const qtyInput = card.querySelector(".qty-input");
-      const syncInput = (val) => {
-        const safe = Math.max(0, parseInt(val, 10) || 0);
-        qtyInput.value = safe;
-        setCartQty(itemKey, { name, price: priceNum }, safe);
-      };
+      const card = document.createElement("div"); card.className = "menu-card";
+      card.innerHTML = `<div>${renderMediaElement(rawPhoto, name, "menu-img")}<div class="menu-title">${escapeHtml(name)}</div>${desc ? `<div class="menu-desc" style="margin-top:4px;">${escapeHtml(desc)}</div>` : ""}</div><div class="menu-footer"><div class="menu-price">${formatPrice(priceNum)}</div><div class="qty-controls"><button type="button" class="qty-btn qty-minus">-</button><input type="number" min="0" class="qty-input" value="${currentQty}" /><button type="button" class="qty-btn qty-plus">+</button></div></div>`;
+      const minusBtn = card.querySelector(".qty-minus"), plusBtn = card.querySelector(".qty-plus"), qtyInput = card.querySelector(".qty-input");
+      const syncInput = (val) => { const safe = Math.max(0, parseInt(val, 10) || 0); qtyInput.value = safe; setCartQty(itemKey, { name, price: priceNum }, safe); };
       minusBtn.addEventListener("click", () => syncInput((parseInt(qtyInput.value, 10) || 0) - 1));
       plusBtn.addEventListener("click", () => syncInput((parseInt(qtyInput.value, 10) || 0) + 1));
       qtyInput.addEventListener("change", () => syncInput(qtyInput.value));
       return card;
     }
     function renderMenus() {
-      const resto = state.selectedRestaurant;
-      if (!resto) return;
+      const resto = state.selectedRestaurant; if (!resto) return;
       const restoName = toUpper(getField(resto, ["nom", "name", "restaurant", "titre"], "MENU"));
-      el.menuHeading.textContent = restoName;
-      updateStep2Summary();
+      el.menuHeading.textContent = restoName; updateStep2Summary();
       const items = getRestaurantMenus();
-      if (!items.length) {
-        el.menuCatPills.innerHTML = "";
-        el.menuCategoriesContainer.innerHTML = `<p class="empty-state">Aucun article disponible pour ${escapeHtml(restoName)} pour le moment.</p>`;
-        return;
-      }
+      if (!items.length) { el.menuCatPills.innerHTML = ""; el.menuCategoriesContainer.innerHTML = `<p class="empty-state">Aucun article disponible pour ${escapeHtml(restoName)} pour le moment.</p>`; return; }
       const catMap = new Map();
-      items.forEach((item, idx) => {
-        const catKey = getMenuItemCategoryKey(item);
-        if (!catMap.has(catKey)) catMap.set(catKey, { key: catKey, label: getMenuItemCategoryLabel(catKey, item), entries: [] });
-        catMap.get(catKey).entries.push({ item, idx });
-      });
+      items.forEach((item, idx) => { const k = getMenuItemCategoryKey(item); if (!catMap.has(k)) catMap.set(k, { key: k, label: getMenuItemCategoryLabel(k, item), entries: [] }); catMap.get(k).entries.push({ item, idx }); });
       const allCategories = Array.from(catMap.values());
       if (state.selectedMenuCategory !== "ALL" && !catMap.has(state.selectedMenuCategory)) state.selectedMenuCategory = "ALL";
       el.menuCatPills.innerHTML = "";
-      const allBtn = document.createElement("button");
-      allBtn.type = "button";
-      allBtn.className = `menu-pill-btn ${state.selectedMenuCategory === "ALL" ? "active" : ""}`;
-      allBtn.textContent = "TOUT";
-      allBtn.addEventListener("click", () => { state.selectedMenuCategory = "ALL"; renderMenus(); });
-      el.menuCatPills.appendChild(allBtn);
+      const allBtn = document.createElement("button"); allBtn.type = "button"; allBtn.className = `menu-pill-btn ${state.selectedMenuCategory === "ALL" ? "active" : ""}`; allBtn.textContent = "TOUT";
+      allBtn.addEventListener("click", () => { state.selectedMenuCategory = "ALL"; renderMenus(); }); el.menuCatPills.appendChild(allBtn);
       allCategories.forEach((catObj) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `menu-pill-btn ${state.selectedMenuCategory === catObj.key ? "active" : ""}`;
-        btn.textContent = catObj.label;
-        btn.addEventListener("click", () => { state.selectedMenuCategory = catObj.key; renderMenus(); });
-        el.menuCatPills.appendChild(btn);
+        const btn = document.createElement("button"); btn.type = "button"; btn.className = `menu-pill-btn ${state.selectedMenuCategory === catObj.key ? "active" : ""}`; btn.textContent = catObj.label;
+        btn.addEventListener("click", () => { state.selectedMenuCategory = catObj.key; renderMenus(); }); el.menuCatPills.appendChild(btn);
       });
-      const visibleCategories = state.selectedMenuCategory === "ALL"
-        ? allCategories
-        : allCategories.filter((c) => c.key === state.selectedMenuCategory);
+      const visibleCategories = state.selectedMenuCategory === "ALL" ? allCategories : allCategories.filter((c) => c.key === state.selectedMenuCategory);
       el.menuCategoriesContainer.innerHTML = "";
       visibleCategories.forEach((catObj) => {
-        const block = document.createElement("div");
-        block.className = "menu-category-block";
+        const block = document.createElement("div"); block.className = "menu-category-block";
         block.innerHTML = `<div class="menu-category-title">${escapeHtml(catObj.label)}</div>`;
-        const gridEl = document.createElement("div");
-        gridEl.className = "menu-grid";
+        const gridEl = document.createElement("div"); gridEl.className = "menu-grid";
         catObj.entries.forEach(({ item, idx }) => gridEl.appendChild(buildMenuCard(item, idx)));
-        block.appendChild(gridEl);
-        el.menuCategoriesContainer.appendChild(block);
+        block.appendChild(gridEl); el.menuCategoriesContainer.appendChild(block);
       });
     }
-    function getCartTotals() {
-      const list = Object.values(state.cart);
-      return {
-        list,
-        count: list.reduce((s, i) => s + i.qty, 0),
-        subtotal: list.reduce((s, i) => s + i.qty * i.price, 0)
-      };
-    }
-    function updateMultiBadge() {
-      const btn = document.getElementById("openMultiCartBtn");
-      if (!btn) return;
-      const totalItems = state.multiCart.reduce((s, g) => s + g.items.reduce((a, b) => a + b.qty, 0), 0);
-      btn.textContent = `PANIER MULTI (${totalItems})`;
-    }
-    function updateStep2Summary() {
-      const { count, subtotal } = getCartTotals();
-      el.step2SummaryCount.textContent = `${count} ARTICLE(S) DANS LE PANIER`;
-      el.step2SummaryTotal.textContent = formatPrice(subtotal);
-    }
-    function computeBaseDeliveryFee(distanceKm) {
-      if (typeof distanceKm !== "number" || Number.isNaN(distanceKm)) return null;
-      return Number((1.5 + Math.max(0, Math.ceil(distanceKm / 0.5)) * 0.5).toFixed(3));
-    }
-    function computeDeliveryFee(distanceKm) {
-      const baseFee = computeBaseDeliveryFee(distanceKm);
-      if (baseFee === null) return null;
-      return Number((baseFee + getActiveSurcharges().total).toFixed(3));
-    }
+    function getCartTotals() { const list = Object.values(state.cart); return { list, count: list.reduce((s, i) => s + i.qty, 0), subtotal: list.reduce((s, i) => s + i.qty * i.price, 0) }; }
+    function updateMultiBadge() { const btn = document.getElementById("openMultiCartBtn"); if (!btn) return; btn.textContent = `PANIER MULTI (${state.multiCart.reduce((s, g) => s + g.items.reduce((a, b) => a + b.qty, 0), 0)})`; }
+    function updateStep2Summary() { const { count, subtotal } = getCartTotals(); el.step2SummaryCount.textContent = `${count} ARTICLE(S) DANS LE PANIER`; el.step2SummaryTotal.textContent = formatPrice(subtotal); }
+    function computeBaseDeliveryFee(distanceKm) { if (typeof distanceKm !== "number" || Number.isNaN(distanceKm)) return null; return Number((1.5 + Math.max(0, Math.ceil(distanceKm / 0.5)) * 0.5).toFixed(3)); }
+    function computeDeliveryFee(distanceKm) { const baseFee = computeBaseDeliveryFee(distanceKm); if (baseFee === null) return null; return Number((baseFee + getActiveSurcharges().total).toFixed(3)); }
     function haversineKm(lat1, lng1, lat2, lng2) {
-      const R = 6371;
-      const toRad = (deg) => (deg * Math.PI) / 180;
-      const dLat = toRad(lat2 - lat1);
-      const dLng = toRad(lng2 - lng1);
+      const R = 6371, toRad = (deg) => (deg * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1), dLng = toRad(lng2 - lng1);
       const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
     function renderCheckoutCart() {
-      const { list, subtotal } = getCartTotals();
-      const surchargeInfo = getActiveSurcharges();
+      const { list, subtotal } = getCartTotals(), surchargeInfo = getActiveSurcharges();
       updateSurchargeRowUI(el.checkoutSurchargeRow, el.checkoutSurchargeLabel, el.checkoutSurchargeAmount, surchargeInfo);
       const stopExtra = (document.getElementById("stopAddress")?.value || "").trim() ? 1.5 : 0;
-      if (!list.length) {
-        el.cartItems.innerHTML = `<p class="empty-state">Votre panier est vide.</p>`;
-        el.cartTotal.textContent = formatPrice(0);
-        el.checkoutDeliveryFee.textContent = formatPrice(0);
-        return;
-      }
-      el.cartItems.innerHTML = list.map((item) => `
-        <div class="cart-item">
-          <span>${escapeHtml(item.name)} × ${item.qty}</span>
-          <strong>${formatPrice(item.qty * item.price)}</strong>
-        </div>
-      `).join("");
+      if (!list.length) { el.cartItems.innerHTML = `<p class="empty-state">Votre panier est vide.</p>`; el.cartTotal.textContent = formatPrice(0); el.checkoutDeliveryFee.textContent = formatPrice(0); return; }
+      el.cartItems.innerHTML = list.map((item) => `<div class="cart-item"><span>${escapeHtml(item.name)} × ${item.qty}</span><strong>${formatPrice(item.qty * item.price)}</strong></div>`).join("");
       const r = state.selectedRestaurant;
-      const rLat = parseFloat(String(getField(r, ["lat", "latitude"], "")).replace(",", "."));
-      const rLng = parseFloat(String(getField(r, ["lng", "lon", "longitude"], "")).replace(",", "."));
-      const cLat = parseFloat(state.gps.lat);
-      const cLng = parseFloat(state.gps.lng);
+      const rLat = parseFloat(String(getField(r, ["lat", "latitude"], "")).replace(",", ".")), rLng = parseFloat(String(getField(r, ["lng", "lon", "longitude"], "")).replace(",", "."));
+      const cLat = parseFloat(state.gps.lat), cLng = parseFloat(state.gps.lng);
       if (!Number.isNaN(rLat) && !Number.isNaN(rLng) && !Number.isNaN(cLat) && !Number.isNaN(cLng)) {
         const dist = haversineKm(rLat, rLng, cLat, cLng);
-        if (dist > MAX_DELIVERY_KM) {
-          el.checkoutDeliveryFee.textContent = "HORS ZONE";
-          el.cartTotal.textContent = formatPrice(subtotal);
-          showFeedback(el.orderFeedback, OUT_OF_ZONE_MSG, false);
-          return;
-        }
+        if (dist > MAX_DELIVERY_KM) { el.checkoutDeliveryFee.textContent = "HORS ZONE"; el.cartTotal.textContent = formatPrice(subtotal); showFeedback(el.orderFeedback, OUT_OF_ZONE_MSG, false); return; }
         const baseFee = (computeBaseDeliveryFee(dist) || 0) + stopExtra;
-        const totalDelivery = Number((baseFee + surchargeInfo.total).toFixed(3));
         el.checkoutDeliveryFee.textContent = formatPrice(baseFee);
-        el.cartTotal.textContent = formatPrice(subtotal + totalDelivery);
+        el.cartTotal.textContent = formatPrice(subtotal + baseFee + surchargeInfo.total);
       } else {
         el.checkoutDeliveryFee.textContent = stopExtra ? formatPrice(stopExtra) : "SELON ZONE / GPS";
         el.cartTotal.textContent = formatPrice(subtotal + stopExtra + surchargeInfo.total);
       }
     }
     function renderMultiCart() {
-      const box = document.getElementById("multiCartList");
-      const feeEl = document.getElementById("multiFeeDisplay");
+      const box = document.getElementById("multiCartList"), feeEl = document.getElementById("multiFeeDisplay");
       if (!box) return;
-      if (!state.multiCart.length) {
-        box.innerHTML = `<p class="empty-state">Aucun établissement ajouté au panier multi.</p>`;
-        if (feeEl) feeEl.textContent = formatPrice(0);
-        return;
-      }
-      box.innerHTML = state.multiCart.map((g, idx) => `
-        <div class="panel" style="padding:12px; margin-bottom:10px;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong>${escapeHtml(g.restaurant)}</strong>
-            <button type="button" class="btn btn-ghost" onclick="removeMultiGroup(${idx})">Supprimer</button>
-          </div>
-          ${g.items.map((i) => `<div class="cart-item"><span>${escapeHtml(i.name)} × ${i.qty}</span><strong>${formatPrice(i.qty * i.price)}</strong></div>`).join("")}
-        </div>
-      `).join("");
+      if (!state.multiCart.length) { box.innerHTML = `<p class="empty-state">Aucun établissement ajouté au panier multi.</p>`; if (feeEl) feeEl.textContent = formatPrice(0); return; }
+      box.innerHTML = state.multiCart.map((g, idx) => `<div class="panel" style="padding:12px; margin-bottom:10px;"><div style="display:flex; justify-content:space-between; align-items:center;"><strong>${escapeHtml(g.restaurant)}</strong><button type="button" class="btn btn-ghost" onclick="removeMultiGroup(${idx})">Supprimer</button></div>${g.items.map((i) => `<div class="cart-item"><span>${escapeHtml(i.name)} × ${i.qty}</span><strong>${formatPrice(i.qty * i.price)}</strong></div>`).join("")}</div>`).join("");
       const stopsCount = Math.max(0, state.multiCart.length - 1) + ((document.getElementById("multiStopAddr")?.value || "").trim() ? 1 : 0);
-      const fee = Number((2.5 + stopsCount * 1.5 + getActiveSurcharges().total).toFixed(3));
-      if (feeEl) feeEl.textContent = formatPrice(fee);
+      if (feeEl) feeEl.textContent = formatPrice(2.5 + stopsCount * 1.5 + getActiveSurcharges().total);
     }
-    window.removeMultiGroup = function (idx) {
-      state.multiCart.splice(idx, 1);
-      updateMultiBadge();
-      renderMultiCart();
-    };
+    window.removeMultiGroup = function (idx) { state.multiCart.splice(idx, 1); updateMultiBadge(); renderMultiCart(); };
     function updateBillTotals() {
       const billAmt = Math.max(0, parsePriceNum(el.billAmount ? el.billAmount.value : 0));
       const serviceFee = Math.max(0, parsePriceNum(BILL_SERVICE_FEE_TND));
@@ -2022,10 +915,7 @@
       if (el.billServiceFeeDisplay) el.billServiceFeeDisplay.textContent = formatPrice(serviceFee);
       if (el.billTotalDisplay) el.billTotalDisplay.textContent = formatPrice(billAmt + serviceFee + surchargeInfo.total);
     }
-    function showFeedback(targetEl, msg, isOk) {
-      targetEl.textContent = msg;
-      targetEl.className = `feedback-msg show ${isOk ? "feedback-ok" : "feedback-err"}`;
-    }
+    function showFeedback(targetEl, msg, isOk) { targetEl.textContent = msg; targetEl.className = `feedback-msg show ${isOk ? "feedback-ok" : "feedback-err"}`; }
     async function loadStoreData() {
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?action=get_init&_t=${Date.now()}`, { method: "GET", cache: "no-store" });
@@ -2034,13 +924,8 @@
         state.restaurants = mergeWithFallback(extractArray(data, ["restaurants", "etablissements", "établissements", "lieux", "stores"]));
         state.menus = mergeWithFallback(extractArray(data, ["menus", "plats", "articles", "items"]));
         state.pubs = extractArray(data, ["pubs", "pub", "publicites", "publicités", "annonces", "offres"]);
-      } catch (_) {
-        state.restaurants = [...FALLBACK_DATA.restaurants];
-        state.menus = [...FALLBACK_DATA.menus];
-        state.pubs = [...FALLBACK_DATA.pubs];
-      }
-      renderPubs();
-      renderRestaurants();
+      } catch (_) { state.restaurants = [...FALLBACK_DATA.restaurants]; state.menus = [...FALLBACK_DATA.menus]; state.pubs = [...FALLBACK_DATA.pubs]; }
+      renderPubs(); renderRestaurants();
       if (state.step === 2) renderMenus();
       if (state.step === 3) renderCheckoutCart();
       if (state.step === 4) updateBillTotals();
@@ -2050,131 +935,72 @@
       if (soundBtn) {
         const refreshSoundLabel = () => { soundBtn.textContent = soundEnabled ? "🔊 SON ACTIVÉ" : "🔇 SON COUPÉ"; };
         refreshSoundLabel();
-        soundBtn.addEventListener("click", () => {
-          soundEnabled = !soundEnabled;
-          getAudioContext_();
-          refreshSoundLabel();
-          if (soundEnabled) playGoatSound("welcome");
-        });
+        soundBtn.addEventListener("click", () => { soundEnabled = !soundEnabled; getAudioContext_(); refreshSoundLabel(); if (soundEnabled) playGoatSound("welcome"); });
       }
-      document.addEventListener("pointerdown", () => {
-        getAudioContext_();
-        if (!welcomePlayed && soundEnabled) { welcomePlayed = true; playGoatSound("welcome"); }
-      }, { once: true });
-
+      document.addEventListener("pointerdown", () => { getAudioContext_(); if (!welcomePlayed && soundEnabled) { welcomePlayed = true; playGoatSound("welcome"); } }, { once: true });
       el.hubGrid?.querySelectorAll(".hub-card").forEach((card) => {
         card.addEventListener("click", () => {
           const hub = card.dataset.hub;
           el.hubGrid.querySelectorAll(".hub-card").forEach((c) => c.classList.remove("active"));
           card.classList.add("active");
-          state.hub = hub;
-          state.subcat = "ALL";
-          if (hub === "bill") {
-            goToStep(4);
-          } else {
-            goToStep(1);
-            renderRestaurants();
-          }
+          state.hub = hub; state.subcat = "ALL";
+          if (hub === "bill") goToStep(4); else { goToStep(1); renderRestaurants(); }
         });
       });
-
-      document.getElementById("deliveryInfoBtn")?.addEventListener("click", () => {
-        document.getElementById("deliveryInfoBox")?.classList.toggle("show");
-      });
-      document.getElementById("multiInfoBtn")?.addEventListener("click", () => {
-        document.getElementById("multiInfoBox")?.classList.toggle("show");
-      });
+      document.getElementById("deliveryInfoBtn")?.addEventListener("click", () => document.getElementById("deliveryInfoBox")?.classList.toggle("show"));
+      document.getElementById("multiInfoBtn")?.addEventListener("click", () => document.getElementById("multiInfoBox")?.classList.toggle("show"));
       document.getElementById("stopAddress")?.addEventListener("input", renderCheckoutCart);
       document.getElementById("multiStopAddr")?.addEventListener("input", renderMultiCart);
-
       document.getElementById("addStoreToMultiBtn")?.addEventListener("click", () => {
         const { list } = getCartTotals();
-        if (!list.length) {
-          showFeedback(el.menuFeedback, "Ajoutez au moins un article avant d'ajouter au panier multi.", false);
-          return;
-        }
+        if (!list.length) return showFeedback(el.menuFeedback, "Ajoutez au moins un article avant d'ajouter au panier multi.", false);
         const rName = String(getField(state.selectedRestaurant, ["nom", "name", "restaurant", "titre"], "ÉTABLISSEMENT"));
         state.multiCart.push({ restaurant: rName, restaurant_id: getRestaurantId(state.selectedRestaurant), items: list });
-        state.cart = {};
-        updateStep2Summary();
-        updateMultiBadge();
+        state.cart = {}; updateStep2Summary(); updateMultiBadge();
         showFeedback(el.menuFeedback, `Ajouté au panier multi (${rName}).`, true);
       });
-
       document.getElementById("openMultiCartBtn")?.addEventListener("click", () => goToStep(5));
       document.getElementById("backFromMultiBtn")?.addEventListener("click", () => goToStep(1));
-      document.getElementById("clearMultiCartBtn")?.addEventListener("click", () => {
-        state.multiCart = [];
-        updateMultiBadge();
-        renderMultiCart();
-      });
+      document.getElementById("clearMultiCartBtn")?.addEventListener("click", () => { state.multiCart = []; updateMultiBadge(); renderMultiCart(); });
       document.getElementById("submitMultiOrderBtn")?.addEventListener("click", async () => {
         const fb = document.getElementById("multiFeedback");
         if (!state.multiCart.length) return showFeedback(fb, "Panier multi vide.", false);
-        const name = (document.getElementById("multiClientName")?.value || "").trim();
-        const phone = (document.getElementById("multiClientPhone")?.value || "").trim();
-        const addr = (document.getElementById("multiClientAddr")?.value || "").trim();
-        const stopAddr = (document.getElementById("multiStopAddr")?.value || "").trim();
+        const name = (document.getElementById("multiClientName")?.value || "").trim(), phone = (document.getElementById("multiClientPhone")?.value || "").trim(), addr = (document.getElementById("multiClientAddr")?.value || "").trim(), stopAddr = (document.getElementById("multiStopAddr")?.value || "").trim();
         if (!name || !phone || !addr) return showFeedback(fb, "Remplissez nom, téléphone et adresse.", false);
         const subtotal = state.multiCart.reduce((s, g) => s + g.items.reduce((a, b) => a + b.qty * b.price, 0), 0);
         const stopsCount = Math.max(0, state.multiCart.length - 1) + (stopAddr ? 1 : 0);
-        const fee = Number((2.5 + stopsCount * 1.5 + getActiveSurcharges().total).toFixed(3));
+        const surchargeInfo = getActiveSurcharges();
+        const fee = Number((2.5 + stopsCount * 1.5 + surchargeInfo.total).toFixed(3));
         try {
           const res = await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
-              action: "create_order",
-              zone: state.zone,
-              restaurant: state.multiCart.map((g) => g.restaurant).join(" + "),
-              stop_address: stopAddr,
+              action: "create_order", zone: state.zone, restaurant: state.multiCart.map((g) => g.restaurant).join(" + "), stop_address: stopAddr,
               client_nom: name, client_telephone: phone, adress: addr,
               items: state.multiCart.flatMap((g) => g.items.map((i) => ({ ...i, restaurant: g.restaurant }))),
-              sous_total: subtotal.toFixed(3),
-              frais_livraison: fee.toFixed(3),
-              total: (subtotal + fee).toFixed(3)
+              sous_total: subtotal.toFixed(3), frais_livraison: fee.toFixed(3), majoration: surchargeInfo.total.toFixed(3),
+              majoration_detail: surchargeInfo.label || "AUCUNE", total: (subtotal + fee).toFixed(3)
             })
           });
           const data = await res.json().catch(() => ({}));
           if (res.ok && data.ok !== false) {
-            state.multiCart = [];
-            updateMultiBadge();
-            renderMultiCart();
+            state.multiCart = []; updateMultiBadge(); renderMultiCart();
             showFeedback(fb, "Commande multi-établissements envoyée !", true);
+            if (window.startClientOrderTracking && data.ref) window.startClientOrderTracking(data.ref);
           } else showFeedback(fb, data.error || "Erreur d'envoi.", false);
-        } catch (_) {
-          showFeedback(fb, "Erreur réseau.", false);
-        }
+        } catch (_) { showFeedback(fb, "Erreur réseau.", false); }
       });
-
       document.getElementById("submitOrdoBtn")?.addEventListener("click", async () => {
         const fb = document.getElementById("ordoFeedback");
-        const name = (document.getElementById("ordoName")?.value || "").trim();
-        const phone = (document.getElementById("ordoPhone")?.value || "").trim();
-        const notes = (document.getElementById("ordoNotes")?.value || "").trim();
-        const file = document.getElementById("ordoFile")?.files?.[0];
+        const name = (document.getElementById("ordoName")?.value || "").trim(), phone = (document.getElementById("ordoPhone")?.value || "").trim(), notes = (document.getElementById("ordoNotes")?.value || "").trim(), file = document.getElementById("ordoFile")?.files?.[0];
         if (!name || !phone) return showFeedback(fb, "Nom et téléphone obligatoires.", false);
         try {
-          const res = await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({
-              action: "create_ordonnance",
-              zone: state.zone,
-              client_nom: name,
-              client_telephone: phone,
-              fichier_nom: file ? file.name : "",
-              notes
-            })
-          });
+          const res = await fetch(APPS_SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "create_ordonnance", zone: state.zone, client_nom: name, client_telephone: phone, fichier_nom: file ? file.name : "", notes }) });
           const data = await res.json().catch(() => ({}));
           if (res.ok && data.ok !== false) showFeedback(fb, "Ordonnance envoyée avec succès.", true);
           else showFeedback(fb, data.error || "Erreur lors de l'envoi.", false);
-        } catch (_) {
-          showFeedback(fb, "Erreur réseau.", false);
-        }
+        } catch (_) { showFeedback(fb, "Erreur réseau.", false); }
       });
-
       document.getElementById("openBroadcastBtn")?.addEventListener("click", () => goToStep(6));
       document.getElementById("backFromBroadcastBtn")?.addEventListener("click", () => goToStep(1));
       document.getElementById("loadSheetContactsBtn")?.addEventListener("click", async () => {
@@ -2184,50 +1010,23 @@
           const data = await res.json();
           const rows = Array.isArray(data?.rows) ? data.rows : [];
           const input = document.getElementById("broadcastListInput");
-          if (input && rows.length) {
-            input.value = rows.map((r) => `${r.phone || r.telephone || ""} | ${r.message || ""}`).join("\n");
-          }
+          if (input && rows.length) input.value = rows.map((r) => `${r.phone || r.telephone || ""} | ${r.message || ""}`).join("\n");
           const wrap = document.getElementById("broadcastActions");
-          if (wrap) {
-            wrap.innerHTML = rows.map((r) => {
-              const phone = String(r.phone || r.telephone || "").replace(/[^\d]/g, "");
-              const msg = encodeURIComponent(String(r.message || ""));
-              return `<a class="btn btn-gold-outline" href="https://wa.me/${phone}?text=${msg}" target="_blank" rel="noopener noreferrer">Envoyer WhatsApp → ${escapeHtml(phone)}</a>`;
-            }).join("");
-          }
+          if (wrap) wrap.innerHTML = rows.map((r) => { const phone = String(r.phone || r.telephone || "").replace(/[^\d]/g, ""); const msg = encodeURIComponent(String(r.message || "")); return `<a class="btn btn-gold-outline" href="https://wa.me/${phone}?text=${msg}" target="_blank" rel="noopener noreferrer">Envoyer WhatsApp → ${escapeHtml(phone)}</a>`; }).join("");
           showFeedback(fb, `${rows.length} message(s) chargé(s) depuis Sheet.`, true);
-        } catch (_) {
-          showFeedback(fb, "Impossible de charger la file WhatsApp depuis Sheet.", false);
-        }
+        } catch (_) { showFeedback(fb, "Impossible de charger la file WhatsApp depuis Sheet.", false); }
       });
-
       document.getElementById("submitRatingBtn")?.addEventListener("click", async () => {
         const fb = document.getElementById("ratingFeedback");
-        const rating = document.getElementById("ratingStars")?.value || "5";
-        const comment = (document.getElementById("ratingComment")?.value || "").trim();
+        const rating = document.getElementById("ratingStars")?.value || "5", comment = (document.getElementById("ratingComment")?.value || "").trim();
         try {
-          const res = await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "submit_rating", zone: state.zone, rating: Number(rating), comment })
-          });
+          const res = await fetch(APPS_SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "submit_rating", zone: state.zone, rating: Number(rating), comment }) });
           const data = await res.json().catch(() => ({}));
           if (res.ok && data.ok !== false) showFeedback(fb, "Merci pour votre avis !", true);
           else showFeedback(fb, data.error || "Erreur d'envoi.", false);
-        } catch (_) {
-          showFeedback(fb, "Erreur réseau.", false);
-        }
+        } catch (_) { showFeedback(fb, "Erreur réseau.", false); }
       });
-
-      el.brandHomeBtn.addEventListener("click", () => {
-        state.selectedRestaurant = null;
-        state.selectedMenuCategory = "ALL";
-        state.cart = {};
-        state.hub = "food";
-        state.subcat = "ALL";
-        goToStep(1);
-        renderRestaurants();
-      });
+      el.brandHomeBtn.addEventListener("click", () => { state.selectedRestaurant = null; state.selectedMenuCategory = "ALL"; state.cart = {}; state.hub = "food"; state.subcat = "ALL"; goToStep(1); renderRestaurants(); });
       el.billBannerBtn?.addEventListener("click", () => { el.billFeedback.className = "feedback-msg"; goToStep(4); });
       el.backFromBillBtn?.addEventListener("click", () => { el.billFeedback.className = "feedback-msg"; goToStep(1); });
       el.billAmount?.addEventListener("input", updateBillTotals);
@@ -2237,25 +1036,21 @@
         navigator.geolocation.getCurrentPosition((pos) => {
           const lat = pos.coords.latitude.toFixed(6), lng = pos.coords.longitude.toFixed(6);
           state.billGps = { lat, lng, mapUrl: `https://www.google.com/maps?q=${lat},${lng}` };
-          el.billGpsStatus.textContent = `Position enregistrée (${lat}, ${lng})`;
-          el.billGpsBtn.disabled = false;
+          el.billGpsStatus.textContent = `Position enregistrée (${lat}, ${lng})`; el.billGpsBtn.disabled = false;
         }, () => { el.billGpsStatus.textContent = "Impossible d'obtenir la position GPS."; el.billGpsBtn.disabled = false; });
       });
       el.billForm?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        el.billFeedback.className = "feedback-msg";
+        e.preventDefault(); el.billFeedback.className = "feedback-msg";
         const billAmt = Math.max(0, parsePriceNum(el.billAmount.value));
         const surchargeInfo = getActiveSurcharges();
-        const serviceFee = Number((Math.max(0, parsePriceNum(BILL_SERVICE_FEE_TND)) + surchargeInfo.total).toFixed(3));
-        const totalCash = Number((billAmt + serviceFee).toFixed(3));
+        const serviceFee = Math.max(0, parsePriceNum(BILL_SERVICE_FEE_TND));
+        const totalCash = Number((billAmt + serviceFee + surchargeInfo.total).toFixed(3));
         const clientNom = el.billClientName.value.trim(), clientTel = el.billClientPhone.value.trim(), clientAddr = el.billClientAddress.value.trim();
         const billType = el.billType.value, billRef = el.billRef.value.trim(), zoneVal = el.billZone.value || state.zone, notesVal = el.billNotes.value.trim();
-        el.submitBillBtn.disabled = true;
-        el.submitBillBtn.textContent = "ENVOI EN COURS...";
+        el.submitBillBtn.disabled = true; el.submitBillBtn.textContent = "ENVOI EN COURS...";
         try {
           const res = await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
               action: "create_facture", type: "facture", zone: zoneVal, type_facture: billType, reference_facture: billRef,
               montant_facture: billAmt.toFixed(3), frais_service: serviceFee.toFixed(3), majoration: surchargeInfo.total.toFixed(3),
@@ -2268,38 +1063,22 @@
           const data = await res.json().catch(() => ({}));
           if (res.ok && data.ok !== false) {
             playGoatSound("success");
+            const trackRef = data?.ref || data?.facture?.ref || billRef;
             showFeedback(el.billFeedback, `Demande enregistrée (${totalCash.toFixed(3)} TND en espèces uniquement).`, true);
-            if (billRef && typeof window.startClientBillTracking === "function") window.startClientBillTracking(billRef);
-            el.billForm.reset();
-            if (el.billZone) el.billZone.value = zoneVal;
-            state.billGps = { lat: "", lng: "", mapUrl: "" };
-            updateBillTotals();
+            if (trackRef && typeof window.startClientBillTracking === "function") window.startClientBillTracking(trackRef);
+            el.billForm.reset(); if (el.billZone) el.billZone.value = zoneVal; state.billGps = { lat: "", lng: "", mapUrl: "" }; updateBillTotals();
           } else showFeedback(el.billFeedback, data.error || "Erreur lors de l'envoi.", false);
         } catch (_) { showFeedback(el.billFeedback, "Erreur réseau.", false); }
         finally { el.submitBillBtn.disabled = false; el.submitBillBtn.textContent = "ENVOYER LA DEMANDE"; }
       });
-
       el.zoneBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          el.zoneBtns.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          state.zone = btn.dataset.zone;
-          renderRestaurants();
-        });
+        btn.addEventListener("click", () => { el.zoneBtns.forEach((b) => b.classList.remove("active")); btn.classList.add("active"); state.zone = btn.dataset.zone; renderRestaurants(); });
       });
       el.reloadDataBtn.addEventListener("click", async () => {
-        el.reloadDataBtn.disabled = true;
-        el.reloadDataBtn.textContent = "CHARGEMENT...";
-        await loadStoreData();
-        el.reloadDataBtn.disabled = false;
-        el.reloadDataBtn.textContent = "ACTUALISER";
+        el.reloadDataBtn.disabled = true; el.reloadDataBtn.textContent = "CHARGEMENT..."; await loadStoreData(); el.reloadDataBtn.disabled = false; el.reloadDataBtn.textContent = "ACTUALISER";
       });
       el.backToRestaurantsBtn.addEventListener("click", () => { state.selectedMenuCategory = "ALL"; state.cart = {}; goToStep(1); });
-      el.confirmCartBtn.addEventListener("click", () => {
-        if (getCartTotals().count <= 0) return showFeedback(el.menuFeedback, "Veuillez ajouter au moins un article.", false);
-        el.menuFeedback.className = "feedback-msg";
-        goToStep(3);
-      });
+      el.confirmCartBtn.addEventListener("click", () => { if (getCartTotals().count <= 0) return showFeedback(el.menuFeedback, "Veuillez ajouter au moins un article.", false); el.menuFeedback.className = "feedback-msg"; goToStep(3); });
       el.backToMenuBtn.addEventListener("click", () => { el.orderFeedback.className = "feedback-msg"; goToStep(2); });
       el.gpsBtn.addEventListener("click", () => {
         if (!navigator.geolocation) { el.gpsStatus.textContent = "La géolocalisation n'est pas supportée."; return; }
@@ -2307,22 +1086,16 @@
         navigator.geolocation.getCurrentPosition((pos) => {
           const lat = pos.coords.latitude.toFixed(6), lng = pos.coords.longitude.toFixed(6);
           state.gps = { lat, lng, mapUrl: `https://www.google.com/maps?q=${lat},${lng}` };
-          el.gpsStatus.textContent = `Position enregistrée (${lat}, ${lng})`;
-          el.gpsBtn.disabled = false;
-          renderCheckoutCart();
+          el.gpsStatus.textContent = `Position enregistrée (${lat}, ${lng})`; el.gpsBtn.disabled = false; renderCheckoutCart();
         }, () => { el.gpsStatus.textContent = "Impossible d'obtenir la position GPS."; el.gpsBtn.disabled = false; });
       });
       el.orderForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        el.orderFeedback.className = "feedback-msg";
-        const { list, subtotal } = getCartTotals();
-        if (!list.length) return showFeedback(el.orderFeedback, "Votre panier est vide.", false);
+        e.preventDefault(); el.orderFeedback.className = "feedback-msg";
+        const { list, subtotal } = getCartTotals(); if (!list.length) return showFeedback(el.orderFeedback, "Votre panier est vide.", false);
         const r = state.selectedRestaurant;
-        const rLat = parseFloat(String(getField(r, ["lat", "latitude"], "")).replace(",", "."));
-        const rLng = parseFloat(String(getField(r, ["lng", "lon", "longitude"], "")).replace(",", "."));
+        const rLat = parseFloat(String(getField(r, ["lat", "latitude"], "")).replace(",", ".")), rLng = parseFloat(String(getField(r, ["lng", "lon", "longitude"], "")).replace(",", "."));
         const cLat = parseFloat(state.gps.lat), cLng = parseFloat(state.gps.lng);
-        const stopAddr = (document.getElementById("stopAddress")?.value || "").trim();
-        const stopExtra = stopAddr ? 1.5 : 0;
+        const stopAddr = (document.getElementById("stopAddress")?.value || "").trim(), stopExtra = stopAddr ? 1.5 : 0;
         const surchargeInfo = getActiveSurcharges();
         let deliveryFee = surchargeInfo.total + stopExtra;
         if (!Number.isNaN(rLat) && !Number.isNaN(rLng) && !Number.isNaN(cLat) && !Number.isNaN(cLng)) {
@@ -2330,37 +1103,24 @@
           if (dist > MAX_DELIVERY_KM) return showFeedback(el.orderFeedback, OUT_OF_ZONE_MSG, false);
           deliveryFee = (computeDeliveryFee(dist) || surchargeInfo.total) + stopExtra;
         }
-        const sousTotalNum = Number(subtotal.toFixed(3));
-        const fraisNum = Number(deliveryFee.toFixed(3));
-        const totalNum = Number((sousTotalNum + fraisNum).toFixed(3));
-        const clientNom = document.getElementById("clientName").value.trim();
-        const clientTel = document.getElementById("clientPhone").value.trim();
-        const clientAddr = document.getElementById("clientAddress").value.trim();
-        el.submitOrderBtn.disabled = true;
-        el.submitOrderBtn.textContent = "ENVOI EN COURS...";
+        const sousTotalNum = Number(subtotal.toFixed(3)), fraisNum = Number(deliveryFee.toFixed(3)), totalNum = Number((sousTotalNum + fraisNum).toFixed(3));
+        const clientNom = document.getElementById("clientName").value.trim(), clientTel = document.getElementById("clientPhone").value.trim(), clientAddr = document.getElementById("clientAddress").value.trim();
+        el.submitOrderBtn.disabled = true; el.submitOrderBtn.textContent = "ENVOI EN COURS...";
         try {
           const res = await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
-              action: "create_order", zone: state.zone, restaurant: getField(r, ["nom", "name", "restaurant", "titre"], ""),
-              restaurant_id: getRestaurantId(r), stop_address: stopAddr,
-              client_nom: clientNom, client_telephone: clientTel, adress: clientAddr,
-              client_name: clientNom, client_phone: clientTel, client_address: clientAddr,
-              notes: document.getElementById("orderNotes").value.trim(),
-              gps_lat: state.gps.lat, gps_lng: state.gps.lng, gps_lien: state.gps.mapUrl,
-              items: list, sous_total: sousTotalNum.toFixed(3), frais_livraison: fraisNum.toFixed(3),
-              majoration: surchargeInfo.total.toFixed(3), majoration_detail: surchargeInfo.label || "AUCUNE",
-              total: totalNum.toFixed(3)
+              action: "create_order", zone: state.zone, restaurant: getField(r, ["nom", "name", "restaurant", "titre"], ""), restaurant_id: getRestaurantId(r), stop_address: stopAddr,
+              client_nom: clientNom, client_telephone: clientTel, adress: clientAddr, client_name: clientNom, client_phone: clientTel, client_address: clientAddr,
+              notes: document.getElementById("orderNotes").value.trim(), gps_lat: state.gps.lat, gps_lng: state.gps.lng, gps_lien: state.gps.mapUrl,
+              items: list, sous_total: sousTotalNum.toFixed(3), frais_livraison: fraisNum.toFixed(3), majoration: surchargeInfo.total.toFixed(3),
+              majoration_detail: surchargeInfo.label || "AUCUNE", total: totalNum.toFixed(3)
             })
           });
           const data = await res.json().catch(() => ({}));
           if (res.ok && data.ok !== false) {
-            playGoatSound("success");
-            showFeedback(el.orderFeedback, "Commande envoyée avec succès !", true);
-            state.cart = {};
-            el.orderForm.reset();
-            state.gps = { lat: "", lng: "", mapUrl: "" };
+            playGoatSound("success"); showFeedback(el.orderFeedback, "Commande envoyée avec succès !", true);
+            state.cart = {}; el.orderForm.reset(); state.gps = { lat: "", lng: "", mapUrl: "" };
             const createdRef = data?.ref || data?.order_ref || data?.order?.ref || "";
             if (window.startClientOrderTracking && createdRef) window.startClientOrderTracking(createdRef);
             renderCheckoutCart();
@@ -2368,10 +1128,9 @@
         } catch (_) { showFeedback(el.orderFeedback, "Erreur réseau.", false); }
         finally { el.submitOrderBtn.disabled = false; el.submitOrderBtn.textContent = "VALIDER LA COMMANDE"; }
       });
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-      }
+      if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
     }
+    initAdminBroadcastAccess();
     initParticles();
     bindEvents();
     updateMultiBadge();
@@ -2379,8 +1138,7 @@
   </script>
   <script>
     (function () {
-      const K = "tg_last_order_ref";
-      let T = null;
+      const K = "tg_last_order_ref"; let T = null;
       const M = {
         nouvelle: { l: "Nouvelle commande", m: "Votre commande est enregistrée et en attente d’un livreur." },
         acceptee: { l: "Acceptée", m: "Un livreur a accepté votre commande." },
@@ -2389,8 +1147,7 @@
         livree: { l: "Livrée", m: "Votre commande a bien été livrée. Bon appétit !" }
       };
       function R(o) {
-        const b = document.getElementById("clientOrderTracker");
-        if (!b || !o) return;
+        const b = document.getElementById("clientOrderTracker"); if (!b || !o) return;
         b.style.display = "block";
         const s = String(o.statut || "nouvelle").toLowerCase().replace(/\s+/g, "_");
         const info = M[s] || { l: o.statut || "En cours", m: "Mise à jour de votre commande en cours." };
@@ -2411,9 +1168,7 @@
       window.startClientOrderTracking = function (ref) {
         if (!ref) return;
         try { localStorage.setItem(K, String(ref).trim()); } catch (_) {}
-        F(ref);
-        if (T) clearInterval(T);
-        T = setInterval(() => F(ref), 6000);
+        F(ref); if (T) clearInterval(T); T = setInterval(() => F(ref), 6000);
       };
       window.setExtraFee = function (on) {
         window.TG_EXTRA_FEE = !!on;
@@ -2422,18 +1177,14 @@
         return window.TG_EXTRA_FEE;
       };
       document.addEventListener("DOMContentLoaded", () => {
-        document.getElementById("trackerRefreshBtn")?.addEventListener("click", () => {
-          const s = localStorage.getItem(K);
-          if (s) F(s);
-        });
+        document.getElementById("trackerRefreshBtn")?.addEventListener("click", () => { const s = localStorage.getItem(K); if (s) F(s); });
         try { const s = localStorage.getItem(K); if (s) window.startClientOrderTracking(s); } catch (_) {}
       });
     })();
   </script>
   <script>
     (function () {
-      const K = "tg_last_bill_ref";
-      let T = null;
+      const K = "tg_last_bill_ref"; let T = null;
       const S = {
         demande_en_attente: { l: "Demande en attente", m: "Votre demande de facture est enregistrée et en attente de prise en charge." },
         en_attente: { l: "Demande en attente", m: "Votre demande de facture est enregistrée et en attente de prise en charge." },
@@ -2445,8 +1196,7 @@
         payee: { l: "Facture payée", m: "Votre facture a bien été réglée." }
       };
       function R(f) {
-        const b = document.getElementById("clientBillTracker");
-        if (!b || !f) return;
+        const b = document.getElementById("clientBillTracker"); if (!b || !f) return;
         b.style.display = "block";
         const key = String(f.statut || "demande_en_attente").toLowerCase().trim().replace(/\s+/g, "_");
         const info = S[key] || { l: f.statut || "Demande en attente", m: "Mise à jour du suivi de votre facture en cours." };
@@ -2468,15 +1218,10 @@
         if (!ref) return;
         try { localStorage.setItem(K, String(ref).trim()); } catch (_) {}
         R({ ref: String(ref).trim(), statut: "demande_en_attente" });
-        F(ref);
-        if (T) clearInterval(T);
-        T = setInterval(() => F(ref), 6000);
+        F(ref); if (T) clearInterval(T); T = setInterval(() => F(ref), 6000);
       };
       document.addEventListener("DOMContentLoaded", () => {
-        document.getElementById("billTrackerRefreshBtn")?.addEventListener("click", () => {
-          const s = localStorage.getItem(K);
-          if (s) F(s);
-        });
+        document.getElementById("billTrackerRefreshBtn")?.addEventListener("click", () => { const s = localStorage.getItem(K); if (s) F(s); });
         try { const s = localStorage.getItem(K); if (s) window.startClientBillTracking(s); } catch (_) {}
       });
     })();
